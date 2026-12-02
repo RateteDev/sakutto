@@ -89,30 +89,35 @@
   });
 </script>
 
-<dl class="bindings">
+<ul class="bindings">
   {#each SHORTCUT_COMMANDS as command (command)}
-    <dt>{t(LABELS[command])}</dt>
-    <dd>
-      <div class="row">
-        <label class="use">
-          <input
-            type="checkbox"
-            checked={isOn(command)}
-            onchange={(event) => {
-              const input = event.currentTarget as HTMLInputElement;
-              onToggle?.(command, input.checked);
-            }}
-          />
-          <span>{t('shortcutUse')}</span>
-        </label>
+    <li>
+      <label class="binding">
+        <span class="name">{t(LABELS[command])}</span>
         <kbd aria-keyshortcuts={aria(command)}>{keyText(command)}</kbd>
-      </div>
-    </dd>
+        <input
+          class="switch"
+          type="checkbox"
+          role="switch"
+          aria-label={`${t(LABELS[command])} ${t('shortcutUse')}`}
+          checked={isOn(command)}
+          onchange={(event) => {
+            const input = event.currentTarget as HTMLInputElement;
+            onToggle?.(command, input.checked);
+          }}
+        />
+      </label>
+    </li>
   {/each}
-</dl>
+</ul>
 <ShortcutUnsetNotice snapshot={shortcutState?.snapshot ?? null} />
 {#if showShortcutChange}
-  <button class="button secondary" type="button" onclick={openEditor}>{t('shortcutChange')}</button>
+  <div class="change">
+    <span class="name">{t('optionsShortcutKeys')}</span>
+    <button class="button secondary" type="button" onclick={openEditor}>
+      {t('shortcutChange')}
+    </button>
+  </div>
 {/if}
 {#if openFailed}
   <p class="error" role="alert">{t('errorAction')}</p>
@@ -121,46 +126,44 @@
 <style>
   .bindings {
     display: grid;
-    /* The name keeps room for its longest word; the switch label wraps before the two overlap. */
-    grid-template-columns: minmax(min-content, 1fr) auto;
-    column-gap: var(--space-3);
-    row-gap: var(--space-2);
-    margin-bottom: var(--space-3);
   }
 
-  .row {
-    display: flex;
+  .bindings li + li {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .binding {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) auto auto;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-4);
+    min-height: 60px;
+    padding: var(--space-2) 0;
+    cursor: pointer;
   }
 
-  dt {
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  dd {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    margin: 0;
-  }
-
-  .use {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    color: var(--muted);
-    font-size: 11px;
+  .name {
+    font-size: 14px;
   }
 
   kbd {
-    padding: 2px 7px;
+    min-width: 64px;
+    padding: 2px 8px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface-muted);
     font-family: var(--font-mono);
     font-size: 12px;
+    text-align: center;
+  }
+
+  .change {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 60px;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--hairline);
   }
 </style>

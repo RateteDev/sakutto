@@ -633,9 +633,12 @@ describe('background wiring', () => {
 
 describe('options toggle wiring', () => {
   it('reports the grant only after the registration sync has resolved', () => {
-    const source = readFileSync(new URL('../src/ui/SettingsFields.svelte', import.meta.url), {
-      encoding: 'utf8',
-    });
+    const source = readFileSync(
+      new URL('../src/entrypoints/options/AllSitesSetting.svelte', import.meta.url),
+      {
+        encoding: 'utf8',
+      },
+    );
     const body = source.slice(source.indexOf('function setAllSites'), source.indexOf('onMount('));
     expect(body).toContain('await requestAllSitesAccess()');
     expect(body).toContain('await revokeAllSitesAccess()');

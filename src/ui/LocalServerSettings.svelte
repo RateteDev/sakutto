@@ -195,37 +195,38 @@
 </script>
 
 <div class="engine-choice">
-  <span class="label" id="engine-source-label">{t('engineSourceLabel')}</span>
-  <div class="segments" role="radiogroup" aria-labelledby="engine-source-label">
-    <label class:on={!local}>
-      <input
-        bind:this={builtinRadio}
-        type="radio"
-        name="sakutto-engine-source"
-        value="in-browser"
-        checked={!local}
-        onchange={() => chooseSource('in-browser')}
-      />
-      <span>{t('engineSourceInBrowser')}</span>
-    </label>
-    <label class:on={local}>
-      <input
-        bind:this={localRadio}
-        type="radio"
-        name="sakutto-engine-source"
-        value="local-server"
-        checked={local}
-        onchange={(event) => {
-          if (!settings.localServerExperimentalAck && settings.engineSource !== 'local-server') {
-            (event.currentTarget as HTMLInputElement).checked = false;
-          }
-          chooseSource('local-server');
-        }}
-      />
-      <span>{t('engineSourceLocalServer')}</span>
-    </label>
+  <div class="setting">
+    <span class="setting-label" id="engine-source-label">{t('engineSourceLabel')}</span>
+    <div class="seg" role="radiogroup" aria-labelledby="engine-source-label">
+      <label>
+        <input
+          bind:this={builtinRadio}
+          type="radio"
+          name="sakutto-engine-source"
+          value="in-browser"
+          checked={!local}
+          onchange={() => chooseSource('in-browser')}
+        />
+        <span>{t('engineSourceInBrowser')}</span>
+      </label>
+      <label>
+        <input
+          bind:this={localRadio}
+          type="radio"
+          name="sakutto-engine-source"
+          value="local-server"
+          checked={local}
+          onchange={(event) => {
+            if (!settings.localServerExperimentalAck && settings.engineSource !== 'local-server') {
+              (event.currentTarget as HTMLInputElement).checked = false;
+            }
+            chooseSource('local-server');
+          }}
+        />
+        <span>{t('engineSourceLocalServer')}</span>
+      </label>
+    </div>
   </div>
-  <p class="help">{t('engineSourceHelp')}</p>
 
   {#if confirmOpen}
     <div class="confirm" role="dialog" aria-labelledby="local-experimental-title">
@@ -378,7 +379,11 @@
 </div>
 
 <style>
-  .engine-choice,
+  .engine-choice {
+    display: grid;
+    min-width: 0;
+  }
+
   .card,
   .field,
   .confirm {
@@ -394,46 +399,6 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--surface-muted);
-  }
-
-  .label {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .segments {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-  }
-
-  .segments label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 6px 10px;
-    text-align: center;
-    cursor: pointer;
-  }
-
-  .segments label + label {
-    border-left: 1px solid var(--border);
-  }
-
-  .segments label.on {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    font-weight: 700;
-  }
-
-  .segments input {
-    margin: 0 8px 0 0;
-    accent-color: currentColor;
   }
 
   .help {

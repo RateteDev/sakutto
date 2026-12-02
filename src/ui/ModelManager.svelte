@@ -50,6 +50,12 @@
   import { loadSettings, saveSettings } from '@/shared/storage';
   import { formatByteSize } from './format';
 
+  interface Props {
+    onMissingChange?: (missing: boolean) => void;
+  }
+
+  let { onMissingChange }: Props = $props();
+
   const models: readonly ModelId[] = SELECTABLE_MODEL_IDS;
   const ocrTiers = SELECTABLE_OCR_TIERS;
   type AssetTarget = { kind: 'plamo'; id: ModelId } | { kind: 'ocr'; id: OcrTier };
@@ -71,6 +77,17 @@
       return state !== undefined && (modelCanTranslate({ state }) || state === 'loading');
     }),
   );
+  let missing = $derived(
+    !fallback &&
+      !folderBlocked &&
+      !anyInstalled &&
+      !anyRecordedInFolder &&
+      Object.keys(statuses).length > 0,
+  );
+
+  $effect(() => {
+    onMissingChange?.(missing);
+  });
 
   function label(id: ModelId): string {
     return id === HIGH_QUALITY_MODEL_ID ? t('modelHigh') : t('modelStandard');
@@ -209,6 +226,11 @@
     await download({ kind: 'ocr', id: tier });
   }
 
+  async function useOcr(tier: OcrTier) {
+    selectedOcrTier = tier;
+    await saveSettings({ selectedOcrTier: tier }).catch(() => null);
+  }
+
   async function use(id: ModelId) {
     busy = id;
     await ensureFolderPermissionForAction();
@@ -282,7 +304,7 @@
 
 {#if fallback}
   <p class="muted" role="status">{t('modelSelectionFallback')}</p>
-{:else if !folderBlocked && !anyInstalled && !anyRecordedInFolder && Object.keys(statuses).length > 0}
+{:else if missing && !onMissingChange}
   <p class="error" role="alert">{t('modelSelectionMissing')}</p>
 {/if}
 {#if sharedFolderDelete}
@@ -390,28 +412,12 @@
 </ul>
 
 <section class="ocr-models" aria-labelledby="ocr-models-heading">
-  <h3 id="ocr-models-heading">{t('ocrModelsHeading')}</h3>
-  <p class="muted">{t('ocrModelsDescription')}</p>
+  <div class="ocr-head">
+    <h3 class="setting-label" id="ocr-models-heading">{t('ocrModelsHeading')}</h3>
+  </div>
   {#if sharedFolderNeedsPermission(sharedFolder)}
     <p class="error" role="alert">{t('modelFolderPermissionNeeded')}</p>
   {/if}
-  <div class="ocr-tiers" role="radiogroup" aria-label={t('ocrModelsHeading')}>
-    {#each ocrTiers as tier (tier)}
-      <label>
-        <input
-          type="radio"
-          name="ocr-tier"
-          value={tier}
-          checked={selectedOcrTier === tier}
-          disabled={busy !== null}
-          onchange={() => selectOcr(tier)}
-        />
-        <span>{ocrLabel(tier)}</span>
-        <span class="muted">{formatByteSize(OCR_TIER_CATALOG[tier].size)}</span>
-      </label>
-    {/each}
-  </div>
-  <p class="muted">{t('ocrTierSwitchHint')}</p>
   <ul class="models">
     {#each ocrTiers as tier (tier)}
       {@const status = ocrStatuses[tier]}
@@ -441,16 +447,26 @@
             </button>
           {:else if state !== 'ready' && state !== 'loaded' && state !== 'loading'}
             <button
-              class="button"
+              class="button secondary"
               type="button"
               aria-label={`${ocrLabel(tier)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
               disabled={busy !== null}
-              onclick={() => download({ kind: 'ocr', id: tier })}
+              onclick={() => selectOcr(tier)}
             >
               {state === 'partial' ? t('downloadResume') : t('modelDownload')}
             </button>
           {:else if state === 'loading'}
             <p class="muted">{t('runtimeLoading')}</p>
+          {:else if selectedOcrTier !== tier}
+            <button
+              class="button secondary"
+              type="button"
+              aria-label={`${ocrLabel(tier)} ${t('modelUse')}`}
+              disabled={busy !== null}
+              onclick={() => useOcr(tier)}
+            >
+              {t('modelUse')}
+            </button>
           {/if}
           {#if state !== 'absent'}
             <button
@@ -472,30 +488,49 @@
 <style>
   .ocr-models {
     display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
+    border-top: 1px solid var(--hairline);
   }
 
-  .ocr-tiers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .ocr-models .models li {
+    padding-left: var(--space-5);
   }
 
-  .ocr-tiers label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+  .ocr-head {
+    display: grid;
+    gap: 2px;
+    padding-top: var(--space-3);
   }
 
   .models {
     display: grid;
-    gap: var(--space-3);
+  }
+
+  .models li {
+    padding: var(--space-3) 0;
+  }
+
+  .models li + li {
+    border-top: 1px solid var(--hairline);
   }
 
   li {
-    display: grid;
-    gap: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  li > .summary {
+    flex: 1;
+  }
+
+  li > :not(.summary, .actions) {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .summary strong {
+    font-weight: 400;
   }
 
   .summary {
