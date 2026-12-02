@@ -1866,5 +1866,11 @@
   "onboardingOcrReady": {
     "message": "OCRモデル：取得済み",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "翻訳"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "これは翻訳ポップアップのプレビューです。"
   }
 }

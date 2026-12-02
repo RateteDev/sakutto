@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "OCR 模型：已在此设备上下载",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "翻译"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "这是翻译弹窗的预览。"
   }
 }

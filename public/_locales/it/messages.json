@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "Modello OCR: già scaricato su questo dispositivo",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "Traduzione"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "Questa è un'anteprima del popup di traduzione."
   }
 }
