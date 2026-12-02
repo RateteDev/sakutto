@@ -11,9 +11,6 @@
     "message": "ローカルLLMが、この端末の中でページを翻訳します。アカウント不要の無料拡張機能です。",
     "description": "拡張機能の説明。"
   },
-  "settingsLabel": {
-    "message": "設定"
-  },
   "targetLanguageLabel": {
     "message": "訳先の言語"
   },
@@ -142,12 +139,6 @@
   "paceQuality": {
     "message": "表示優先"
   },
-  "paceHelp": {
-    "message": "画面に入る前の段落を先に翻訳しておきます。「広めに先読み」は画面の下を多めに先読みし、スクロールしたときに訳が出来上がっているようにします。PLaMo が対応する言語では、訳文はすべて PLaMo が生成します。Chrome の下書きは使いません。"
-  },
-  "paceHelpFirefox": {
-    "message": "画面に入る前の段落を先に翻訳しておきます。「広めに先読み」は画面の下を多めに先読みし、スクロールしたときに訳が出来上がっているようにします。訳文はすべて PLaMo が生成します。"
-  },
   "pageRate": {
     "message": "$TOKENS$ tok/s · $SEGMENTS$ 区間/s",
     "placeholders": {
@@ -165,23 +156,17 @@
   "unofficialNotice": {
     "message": "Built with PLaMo\nPLaMo の開発元 Preferred Networks とは関係のない非公式の拡張機能です。"
   },
-  "optionsTitle": {
-    "message": "設定"
-  },
-  "optionsLead": {
-    "message": "翻訳の仕方、モデル、サイトごとの動作を設定します。変更は自動で保存されます。"
-  },
   "privacyHeading": {
     "message": "プライバシー"
   },
   "privacyBody": {
-    "message": "既定では、この拡張機能はページの本文を翻訳サーバーへ送りません。テレメトリはありません。"
+    "message": "既定ではページの内容や使用状況のデータが外部のサーバーに送信されることはありません"
   },
   "privacyDestinations": {
-    "message": "拡張機能自身の通信はモデルの取得だけです。接続は huggingface.co から始まり、Hugging Face の CDN へ転送されます。本文は含めません。言語パックは Chrome 自身が取得します。有効にしたローカルサーバーは、設定したアドレスへの任意の別経路です。"
+    "message": "この拡張機能が行う通信はモデルのダウンロードのみです\nダウンロードは huggingface.co から開始され Hugging Face の CDN に転送されます\nページの内容は送信されません\n言語パックは Chrome によってダウンロードされます\nローカルサーバーを有効にした場合は設定したアドレスにも送信されます"
   },
   "privacyDestinationsFirefox": {
-    "message": "拡張機能自身の通信はモデルの取得だけです。接続は huggingface.co から始まり、Hugging Face の CDN へ転送されます。本文は含めません。有効にしたローカルサーバーは、設定したアドレスへの任意の別経路です。"
+    "message": "この拡張機能が行う通信はモデルのダウンロードのみです\nダウンロードは huggingface.co から開始され Hugging Face の CDN に転送されます\nページの内容は送信されません\nローカルサーバーを有効にした場合は設定したアドレスにも送信されます"
   },
   "privacyPolicyLink": {
     "message": "プライバシーポリシー"
@@ -191,9 +176,6 @@
   },
   "licensesHeading": {
     "message": "ライセンス"
-  },
-  "licensesBody": {
-    "message": "PLaMo Community License の全文と、この拡張機能の MIT ライセンスを同梱しています。"
   },
   "licensePlaMoJa": {
     "message": "PLaMo コミュニティライセンス（日本語）"
@@ -208,7 +190,7 @@
     "message": "NOTICE"
   },
   "licenseModelNote": {
-    "message": "モデルの重みは同梱していません。この端末に保存されていないとき、Hugging Face の公式リポジトリから取得します。"
+    "message": "モデルの重みは同梱されていません\nこの端末にない場合は Hugging Face の公式リポジトリからダウンロードされます"
   },
   "openOnboarding": {
     "message": "オンボーディングを開く"
@@ -401,23 +383,11 @@
   "displayNowReplace": {
     "message": "このサイトの表示を置換にしました。"
   },
-  "optionsDefaultHint": {
-    "message": "これらは初期値です。翻訳したサイトは、言語と表示方法を別に記憶できます。"
-  },
-  "optionsSiteLive": {
-    "message": "ここに表示する言語と表示方法は、サイトごとの設定です。上の設定は、サイトに設定がないときの初期値です。"
-  },
   "alwaysTranslateSite": {
     "message": "このサイトを常に翻訳します"
   },
   "shortcutHeading": {
     "message": "キーボードショートカット"
-  },
-  "shortcutHelp": {
-    "message": "コマンドのチェックを外すと、Sakutto でオフになります。「ショートカットキーを変更」で Chrome のショートカット設定を開きます。ブラウザが割り当てたキーは、入力欄にフォーカスがあっても動作します。コマンドが「未設定」の場合は、設定画面を開いてキーを割り当ててください。"
-  },
-  "shortcutHelpFirefox": {
-    "message": "コマンドのチェックを外すと、Sakutto でオフになります。「ショートカットキーを変更」で Firefox 自身の設定画面を開きます。そこで割り当てたキーは、入力欄にフォーカスがあっても動作します。インストール時やアップデート時には、一度もキーが割り当てられていないコマンドへ、可能な場合に Firefox がキーを再設定します。削除したキーは削除されたままです。"
   },
   "shortcutChange": {
     "message": "ショートカットキーを変更"
@@ -683,9 +653,6 @@
   "modelStorageCopyFolder": {
     "message": "共有フォルダからコピー"
   },
-  "modelStorageIntro": {
-    "message": "モデルの保存先を選びます。既存のモデルは選択に合わせて移動します。"
-  },
   "modelStorageFilesNote": {
     "message": "翻訳用PLaMoモデル（GGUF）と端末内OCRモデル（ONNX）はどちらもここに保存されます。OCRファイルはocr-*のサブフォルダーに入ります。フォルダーを選ばない場合は両方ともこのブラウザー内に保存されます。",
     "description": "Where the PLaMo and OCR files are stored, for both folder and browser choices."
@@ -825,7 +792,7 @@
     "message": "用語集"
   },
   "glossaryHelp": {
-    "message": "1行に「原文,訳語」と書いてください。サイトを選ぶと、そのサイトだけで使います。"
+    "message": "1 行に 1 組ずつ「原文,訳語」の形式で入力します"
   },
   "glossaryGlobal": {
     "message": "すべてのサイト"
@@ -855,7 +822,7 @@
     "message": "削除"
   },
   "noSiteRules": {
-    "message": "サイトごとの設定はまだありません。"
+    "message": "追加したサイトがここに表示されます"
   },
   "siteHostLabel": {
     "message": "ホスト名"
@@ -898,9 +865,6 @@
   },
   "tierCpu4": {
     "message": "CPU（4スレッド）"
-  },
-  "tierHelp": {
-    "message": "自動では、この PC に合うモードを選びます。"
   },
   "slowDeviceHint": {
     "message": "この PC では PLaMo の翻訳に時間がかかります。段落ごとに、訳し終わった順に表示します。"
@@ -1180,9 +1144,6 @@
       }
     }
   },
-  "composeHelp": {
-    "message": "メッセージ欄にフォーカスがあるとき、欄のすみの「あA」ボタンかショートカットで、入力中の文の訳をプレビューできます。日本語の下書きは対になるもう一方の言語へ、それ以外は上で選んだ訳先へ訳します。「置き換える」を選ぶまで、欄の文は変わりません。"
-  },
   "composeTitle": {
     "message": "入力中の文を翻訳"
   },
@@ -1230,28 +1191,19 @@
     }
   },
   "composeIconSetting": {
-    "message": "メッセージ欄に「あA」ボタンを表示する"
-  },
-  "composeIconSettingHelp": {
-    "message": "ボタンを消しても、ショートカットと右クリックメニューは使えます。"
+    "message": "「あA」ボタンを表示する"
   },
   "composeTargetSetting": {
-    "message": "入力中の翻訳の訳先"
+    "message": "訳先の言語"
   },
   "composeTargetAuto": {
-    "message": "自動（日本語の下書きはペアのもう一方、それ以外はページの訳先）"
-  },
-  "composeTargetSettingHelp": {
-    "message": "プレビューの言語メニューで変えた訳先も、ここに記憶されます。"
+    "message": "自動"
   },
   "composeTargetLabel": {
     "message": "訳先"
   },
   "composeInstantSetting": {
-    "message": "ショートカット一発で翻訳して置き換える"
-  },
-  "composeInstantSettingHelp": {
-    "message": "プレビューを出さず、ショートカット一回で下書きを置き換えます。元に戻す操作は使えます。"
+    "message": "確認せずに置き換える"
   },
   "composeNeedSetup": {
     "message": "PLaMo の準備ができていません。セットアップを開いてライセンスに同意し、モデルを入手してください。"
@@ -1294,10 +1246,7 @@
     "message": "自動"
   },
   "composePlacementSetting": {
-    "message": "入力中の翻訳バーの位置"
-  },
-  "composePlacementSettingHelp": {
-    "message": "すべてのサイトの既定です。バー左端の ⋮⋮ をドラッグすると、このページだけ好きな位置へ置けます。⋯ メニューでもこのサイトだけ上書きできます。"
+    "message": "翻訳バーの位置"
   },
   "composePlacementAbove": {
     "message": "入力欄の上"
@@ -1349,9 +1298,6 @@
   },
   "engineSourceLocalServer": {
     "message": "ローカルサーバー（実験的）"
-  },
-  "engineSourceHelp": {
-    "message": "既定は、この端末の内蔵エンジンです。"
   },
   "localServerUrlLabel": {
     "message": "サーバー URL"
@@ -1411,7 +1357,7 @@
     "message": "ローカルサーバー（実験的）"
   },
   "privacyBodyLocalServer": {
-    "message": "実験的機能です。ローカルサーバーを選ぶと、文字は設定したアドレス（既定はこの端末）にだけ送ります。翻訳の精度は保証せず、内蔵エンジンと訳が異なり、誤訳が出ることがあります。開発者は受け取りません。"
+    "message": "ローカルサーバーは試験運用版の機能です\n選択するとテキストは設定したアドレス（デフォルトはこの端末）にのみ送信されます\n翻訳の精度は保証されません\n内蔵エンジンとは訳が異なり誤訳が発生する場合があります\n送信されたテキストを開発者が受け取ることはありません"
   },
   "localServerLicenseNote": {
     "message": "そのサーバーに読み込む他のモデルのライセンスは利用者の責任です。PLaMo の重みは PLaMo Community License のままです。"
@@ -1464,9 +1410,6 @@
   "videoCaptionsSetting": {
     "message": "動画の字幕を翻訳する"
   },
-  "videoCaptionsSettingHelp": {
-    "message": "オンにすると、YouTube（ライブを含む）と X の、字幕がある動画を再生中に端末内で翻訳します。設定を入れるときに、それらのサイトへのアクセス許可を求めます。標準的な字幕がある別のサイトは、下の一覧に追加できます。字幕がない動画には何も出しません。確かな訳が出ない行は原文のまま残します。"
-  },
   "videoCaptionsDisplayLabel": {
     "message": "字幕の表示"
   },
@@ -1475,9 +1418,6 @@
   },
   "videoCaptionsReplace": {
     "message": "訳だけを表示する"
-  },
-  "videoCaptionsDisplayHelp": {
-    "message": "原文を残すと学習しやすく、誤訳にも気づきやすくなります。"
   },
   "videoCaptionsLabel": {
     "message": "翻訳字幕"
@@ -1495,67 +1435,49 @@
     "message": "YouTube と X へのアクセスが許可されませんでした。"
   },
   "videoCaptionsShowOriginalSetting": {
-    "message": "原文の行を表示する"
+    "message": "原文の字幕も表示する"
   },
   "videoCaptionsOriginalToggleSetting": {
-    "message": "プレーヤー上の原文ボタンを表示"
-  },
-  "videoCaptionsOriginalToggleHelp": {
-    "message": "オフにすると動画の上には出しません。原文の表示はこの画面から切り替えられます。"
+    "message": "プレーヤーに原文の切り替えボタンを表示する"
   },
   "videoCaptionsSizeLabel": {
     "message": "字幕の大きさ"
   },
-  "videoCaptionsSizeHelp": {
-    "message": "大きさはプレーヤーに合わせて変わります（全画面・シアターを含む）。スライダーを動かすとプレビューが変わります。"
-  },
   "translationPopupSizeLabel": {
     "message": "翻訳ポップアップの文字サイズ"
-  },
-  "translationPopupSizeHelp": {
-    "message": "ホバー・選択・作文の翻訳ポップアップの文字サイズを変更します。動画の字幕は字幕用の設定で変更します。"
   },
   "translationRevealLabel": {
     "message": "ページの訳文の出し方"
   },
-  "translationRevealHelp": {
-    "message": "文単位のオプションが既定です。訳された文ごとにすぐ表示し、最後までブロックの高さを保ちます。時間がかかる段落は、できた分から表示し、対訳表示では訳文の行が文ごとに伸びていきます。段落の入れ替えを選ぶと、訳ができるまで原文を残し、できたら短い動きで1回だけ入れ替えます。翻訳中にページががたつきません。"
-  },
   "translationRevealSmooth": {
-    "message": "段落の訳ができてから入れ替える"
+    "message": "段落ごとに入れ替え"
   },
   "translationRevealSentence": {
-    "message": "訳された文ごとにすぐ表示する"
+    "message": "文ごとに表示"
   },
   "translationRevealStream": {
-    "message": "できた分から表示する（従来どおり）"
+    "message": "できた分から表示"
   },
   "plainTextLineBreaksLabel": {
-    "message": "訳文の改行"
-  },
-  "plainTextLineBreaksHelp": {
-    "message": "書類や本の貼り付け、OCR の文章では文の途中に改行が入ることがあります。翻訳時はそれらをつなげ、文末・見出し・空行の位置だけを訳文の改行として反映します。最後のオプションは、テキスト入力欄の原文の改行すべてに印をつけ（文の途中の改行は ↵ と表示）、翻訳前に見つけて直せるようにします。ページ翻訳は変わりません。"
+    "message": "貼り付けた文章の改行"
   },
   "plainTextLineBreaksNone": {
-    "message": "改行しない（従来どおり）"
+    "message": "改行しない"
   },
   "plainTextLineBreaksKeep": {
     "message": "段落で改行"
   },
   "plainTextLineBreaksBlank": {
-    "message": "原文の改行の位置で、訳文は改行を2回入れる（空行を入れる）"
+    "message": "段落の間に空行を入れる"
   },
   "plainTextLineBreaksWider": {
-    "message": "段落で改行し、入力欄の原文の改行に印をつける"
+    "message": "段落で改行して改行に印をつける"
   },
   "typedSourceBreakLegend": {
     "message": "↵ は文の途中の改行を、細い線は翻訳時にそのまま残す改行を示します。"
   },
   "videoCaptionsCustomSitesLabel": {
-    "message": "独自の字幕サイト"
-  },
-  "videoCaptionsCustomSitesHelp": {
-    "message": "YouTube と X 以外のドメインを追加できます。HTML5 の video トラック、WebVTT、または画面上の標準的な字幕要素がある場合にだけ翻訳します。独自の描画だけで字幕を出しているサイトには対応しません。追加するときに、そのドメインへのアクセスを求めます。"
+    "message": "ほかの動画サイト"
   },
   "videoCaptionsCustomHostPlaceholder": {
     "message": "example.com"
@@ -1577,9 +1499,6 @@
   },
   "videoCaptionsPositionReset": {
     "message": "位置をリセット"
-  },
-  "videoCaptionsPositionHelp": {
-    "message": "翻訳字幕を長押しすると、プレーヤー内で場所を変えられます。YouTube と X はそれぞれ位置を覚え、全画面やシアターでも保ちます。このボタンで下部の元の位置に戻します。"
   },
   "pdfOverflow": {
     "message": "$COUNT$ か所は枠に入りませんでした。印を開くと訳を読めます。",
@@ -1638,9 +1557,6 @@
   "settingsGmailBanner": {
     "message": "Gmail と Outlook のメールを翻訳する"
   },
-  "settingsGmailBannerHelp": {
-    "message": "オンにすると、別の言語で書かれた Gmail または Outlook のメールを開いたとき、本文の上に小さなバナーが出ます。翻訳はクリックしたときだけ行います。メールサイトへのアクセス許可が必要です。ポップアップかサイト一覧から許可してください。"
-  },
   "gmailBannerTranslated": {
     "message": "翻訳済み: $SOURCE$ → $TARGET$",
     "placeholders": {
@@ -1688,12 +1604,6 @@
   "settingsGmailNeverLangs": {
     "message": "翻訳しない言語"
   },
-  "settingsGmailNoAutoLangs": {
-    "message": "常に翻訳する言語はありません。"
-  },
-  "settingsGmailNoNeverLangs": {
-    "message": "翻訳しない言語はありません。"
-  },
   "settingsGmailClearLangs": {
     "message": "クリア"
   },
@@ -1701,11 +1611,11 @@
     "message": "削除"
   },
   "allSitesSetting": {
-    "message": "ページを開いたらすぐSakuttoを使えるようにする（おすすめ）",
+    "message": "すべてのサイトで Sakutto を有効にする（オススメ）",
     "description": "Options toggle that asks for optional http/https host access once."
   },
   "allSitesSettingHelp": {
-    "message": "Sakuttoは最初の権限をできるだけ弱くしているので、オフのままだとページごとにアイコン・右クリック・ショートカットのどれかを一度使うまで、選択翻訳のボタンやページ内のショートカットが動きません。もっと快適に使うなら、オンにするのがおすすめです。全サイトへのアクセスを1回許可するだけで、どのページでも開いてすぐ使えます。YouTubeの字幕翻訳やメールの翻訳バナーも、サイトごとに許可しなくても使えるようになります。翻訳は今までどおり端末の中だけで行い、オフにすればいつでも取り消せます。",
+    "message": "オンにするとどのページでも開いてすぐに選択翻訳を使えます",
     "description": "One-line explanation of the all-sites toggle."
   },
   "allSitesPermissionDenied": {
@@ -1743,14 +1653,6 @@
   "ocrModelsHeading": {
     "message": "端末内OCR",
     "description": "Heading for PP-OCR model management."
-  },
-  "ocrModelsDescription": {
-    "message": "PP-OCRv6がスキャンしたPDFや画像の文字を端末内で認識します。画質を選ぶと、検出モデルと認識モデルをダウンロードします。",
-    "description": "Explanation of OCR tiers and downloads."
-  },
-  "ocrTierSwitchHint": {
-    "message": "画質を切り替えると、選択したモデルをダウンロードします。以前のモデルは削除するまで端末に残ります。",
-    "description": "Explains tier switching and old model cleanup."
   },
   "onboardingOcrNote": {
     "message": "スキャンしたPDFと画像のための標準OCRモデル（$SIZE$）も一緒にダウンロードします。",
@@ -1867,10 +1769,67 @@
     "message": "OCRモデル：取得済み",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
+  "optionsMore": {
+    "message": "詳しく"
+  },
+  "optionsNavLabel": {
+    "message": "目次"
+  },
+  "optionsNavTranslate": {
+    "message": "翻訳"
+  },
+  "optionsNavSites": {
+    "message": "サイト"
+  },
+  "optionsNavCompose": {
+    "message": "入力欄"
+  },
+  "optionsNavMail": {
+    "message": "メール"
+  },
+  "optionsNavCaptions": {
+    "message": "動画の字幕"
+  },
+  "optionsNavAbout": {
+    "message": "Sakutto について"
+  },
+  "siteRuleAutoLabel": {
+    "message": "自動翻訳"
+  },
+  "cacheLabel": {
+    "message": "翻訳キャッシュ"
+  },
+  "videoCaptionsPositionLabel": {
+    "message": "字幕の位置"
+  },
+  "optionsNavMedia": {
+    "message": "メールと動画"
+  },
+  "optionsShortcutKeys": {
+    "message": "キーの割り当て"
+  },
+  "optionsModelMissing": {
+    "message": "翻訳するにはモデルのダウンロードが必要です"
+  },
+  "optionsOpenModels": {
+    "message": "モデルをダウンロード"
+  },
+  "optionsFolderHint": {
+    "message": "権限を求められたら Chrome では「サイトアクセス時は常に許可」を選択してください\nEdge では「アクセスするたびに確認する」を選択してください（次回からは自動で許可されます）"
+  },
+  "optionsNavTyped": {
+    "message": "テキスト翻訳"
+  },
+  "optionsOnboardingLabel": {
+    "message": "スタートガイド"
+  },
   "optionsPopupPreviewKicker": {
     "message": "翻訳"
   },
   "optionsPopupPreviewBody": {
     "message": "これは翻訳ポップアップのプレビューです。"
+  },
+  "optionsOpen": {
+    "message": "開く"
   }
 }

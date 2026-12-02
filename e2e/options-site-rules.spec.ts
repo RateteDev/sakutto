@@ -24,11 +24,11 @@ test.describe('options site rules', () => {
     try {
       await resetExtensionStorage(extension.worker);
       const options = await extension.context.newPage();
-      await options.goto(`chrome-extension://${extension.extensionId}/options.html`);
-      await expect(options.getByRole('heading', { name: 'Per-site translation' })).toBeVisible();
+      await options.goto(`chrome-extension://${extension.extensionId}/options.html#s-sites`);
+      await expect(options.getByText('Per-site translation', { exact: true })).toBeVisible();
 
       // Nothing to remove before a site is added.
-      await expect(options.getByText('No per-site settings yet.')).toBeVisible();
+      await expect(options.getByText('Sites you add appear here')).toBeVisible();
 
       await options.getByLabel('Host name').fill('news.example');
       await options.getByRole('button', { name: 'Add site' }).click();
@@ -36,7 +36,7 @@ test.describe('options site rules', () => {
 
       // The row offers removal, and the delete persists to chrome.storage.local.
       await options.getByRole('button', { name: 'news.example Remove' }).click();
-      await expect(options.getByText('No per-site settings yet.')).toBeVisible();
+      await expect(options.getByText('Sites you add appear here')).toBeVisible();
       await expect(options.locator('.sites .site-host')).toHaveCount(0);
       expect(await storedSiteRules(options)).toEqual({});
 
@@ -55,8 +55,8 @@ test.describe('options site rules', () => {
     try {
       await resetExtensionStorage(extension.worker);
       const options = await extension.context.newPage();
-      await options.goto(`chrome-extension://${extension.extensionId}/options.html`);
-      await expect(options.getByRole('heading', { name: 'Per-site translation' })).toBeVisible();
+      await options.goto(`chrome-extension://${extension.extensionId}/options.html#s-sites`);
+      await expect(options.getByText('Per-site translation', { exact: true })).toBeVisible();
 
       for (const host of ['docs.example', 'news.example']) {
         await options.getByLabel('Host name').fill(host);

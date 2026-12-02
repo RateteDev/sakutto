@@ -31,7 +31,8 @@
   } from '@/engine/model/shared-folder';
   import { isAbortError } from '@/engine/errors';
   import FolderPermissionRestore from '@/ui/FolderPermissionRestore.svelte';
-  import ModelStorageChoice, { type ModelStorageChoiceValue } from '@/ui/ModelStorageChoice.svelte';
+  import { type ModelStorageChoiceValue } from '@/ui/ModelStorageChoice.svelte';
+  import SharedFolderBenefits from '@/ui/SharedFolderBenefits.svelte';
   import { pickDirectoryFiles } from '@/ui/folder-input';
   import { hasLicenseConsent } from '@/shared/agreement';
   import { isBraveBrowser, isFirefoxBuild } from '@/shared/browser';
@@ -60,7 +61,6 @@
     leadKey: 'modelFolderBenefitsLead' as MessageKey,
     sizeLabel: folderSizeLabel,
   };
-  const chromiumNotes: readonly MessageKey[] = ['modelFolderPersistentHint'];
 
   let folder = $state<SharedFolderStatus>(emptySharedFolderStatus(sharedFolderSupported()));
   let catalogReady = $state(false);
@@ -368,20 +368,28 @@
 {:else if pickerAvailable || (firefoxBuild && (showFirefoxImportUi || folder.configured))}
   <div class="folder" id="model-folder" aria-busy={busy || readingFolder}>
     {#if pickerAvailable}
-      <ModelStorageChoice
-        choice={selected}
-        mode="folder"
-        legendKey="modelStorageLegend"
-        folderKey="modelStorageFolder"
-        browserKey="modelStorageBrowser"
-        recommended="folder"
-        introKey="modelStorageIntro"
-        fileNoteKey="modelStorageFilesNote"
-        notes={chromiumNotes}
-        {benefits}
-        disabled={busy || readingFolder}
-        onChoose={(choice) => void chooseStorage(choice)}
-      />
+      <div class="setting">
+        <div class="setting-text">
+          <label class="setting-label" for="model-storage">{t('modelStorageLegend')}</label>
+          <details class="more-info">
+            <summary>{t('optionsMore')}</summary>
+            <p>{t('optionsFolderHint')}</p>
+            <SharedFolderBenefits leadKey={benefits.leadKey} sizeLabel={benefits.sizeLabel} />
+          </details>
+        </div>
+        <select
+          id="model-storage"
+          value={selected}
+          disabled={busy || readingFolder}
+          onchange={(event) =>
+            void chooseStorage(
+              (event.currentTarget as HTMLSelectElement).value === 'folder' ? 'folder' : 'browser',
+            )}
+        >
+          <option value="browser">{t('modelStorageBrowser')}</option>
+          <option value="folder">{t('modelStorageFolder')}</option>
+        </select>
+      </div>
     {:else if showFirefoxImportUi}
       {#if showFirefoxImport}
         <p class="muted">{t('modelStorageFirefoxImportHint')}</p>
@@ -482,9 +490,7 @@
   .folder {
     display: grid;
     gap: var(--space-2);
-    margin-top: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--hairline);
   }
 
   .progress {

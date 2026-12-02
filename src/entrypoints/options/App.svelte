@@ -16,7 +16,7 @@
   import type { EngineStatus } from '@/shared/engine-status';
   import { hasBuiltInTranslatorUi, isFirefoxBuild } from '@/shared/browser';
   import { openOrFocusExtensionTab } from '@/shared/extension-tabs';
-  import { currentUiLanguage, t, tForBrowser } from '@/shared/i18n';
+  import { currentUiLanguage, t, tForBrowser, type MessageKey } from '@/shared/i18n';
   import {
     requestCacheClear,
     requestEngineCapabilities,
@@ -40,9 +40,13 @@
   import ModelFolderSettings from '@/ui/ModelFolderSettings.svelte';
   import ModelManager from '@/ui/ModelManager.svelte';
   import { runtimeLabel } from '@/ui/runtime-label';
-  import SettingsFields from '@/ui/SettingsFields.svelte';
   import ShortcutSettings from '@/ui/ShortcutSettings.svelte';
   import LocalServerSettings from '@/ui/LocalServerSettings.svelte';
+  import AllSitesSetting from './AllSitesSetting.svelte';
+  import CaptionSettings from './CaptionSettings.svelte';
+  import ComposeSettings from './ComposeSettings.svelte';
+  import MailSettings from './MailSettings.svelte';
+  import TranslationSettings from './TranslationSettings.svelte';
 
   type SettingsError = 'load' | 'save' | null;
   type CacheState = 'cleared' | 'failed' | null;
@@ -52,6 +56,81 @@
     plamoEn: browser.runtime.getURL('/licenses/PLaMo-Community-License-en.txt'),
     mit: browser.runtime.getURL('/licenses/LICENSE.txt'),
     notice: browser.runtime.getURL('/licenses/NOTICE.txt'),
+  };
+
+  const ICONS = {
+    translate: ['m5 8 6 6', 'm4 14 6-6 2-3', 'M2 5h12', 'M7 2h1', 'm22 22-5-10-5 10', 'M14 18h6'],
+    sites: [
+      'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20',
+      'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20',
+      'M2 12h20',
+    ],
+    compose: [
+      'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      'M7 8h10',
+      'M7 12h6',
+    ],
+    mail: [
+      'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7',
+    ],
+    captions: [
+      'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+      'M7 15h4',
+      'M15 15h2',
+      'M7 11h2',
+      'M13 11h4',
+    ],
+    shortcuts: [
+      'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      'M6 8h.01',
+      'M10 8h.01',
+      'M14 8h.01',
+      'M18 8h.01',
+      'M8 12h.01',
+      'M12 12h.01',
+      'M16 12h.01',
+      'M7 16h10',
+    ],
+    glossary: [
+      'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z',
+      'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+    ],
+    model: [
+      'm7.5 4.27 9 5.15',
+      'M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z',
+      'm3.3 7 8.7 5 8.7-5',
+      'M12 22V12',
+    ],
+    engine: [
+      'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      'M9 9h6v6H9z',
+      'M15 2v2',
+      'M15 20v2',
+      'M2 15h2',
+      'M2 9h2',
+      'M20 15h2',
+      'M20 9h2',
+      'M9 2v2',
+      'M9 20v2',
+    ],
+    about: ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20', 'M12 16v-4', 'M12 8h.01'],
+  } as const;
+
+  const SECTIONS = [
+    { id: 's-translate', label: 'optionsNavTranslate', icon: ICONS.translate },
+    { id: 's-sites', label: 'optionsNavSites', icon: ICONS.sites },
+    { id: 's-compose', label: 'optionsNavCompose', icon: ICONS.compose },
+    { id: 's-media', label: 'optionsNavMedia', icon: ICONS.mail },
+    { id: 's-shortcuts', label: 'shortcutHeading', icon: ICONS.shortcuts },
+    { id: 's-model', label: 'modelHeading', icon: ICONS.model },
+    { id: 's-about', label: 'optionsNavAbout', icon: ICONS.about },
+  ] as const satisfies readonly { id: string; label: MessageKey; icon: readonly string[] }[];
+
+  const PANE_OF_ANCHOR: Readonly<Record<string, string>> = {
+    'all-sites': 's-sites',
+    'engine-settings': 's-model',
+    'model-folder': 's-model',
   };
 
   const officialLinks = PLAMO_OFFICIAL_LINKS;
@@ -71,6 +150,8 @@
   let quality = $state<QualitySample | null>(null);
   let cacheState = $state<CacheState>(null);
   let actionFailed = $state(false);
+  let modelMissing = $state(false);
+  let activeSection = $state<string>('s-translate');
 
   let siteList = $derived(
     Object.values(rules).sort((left, right) => left.host.localeCompare(right.host)),
@@ -118,12 +199,14 @@
     }
   }
 
-  /** A link such as the popup's `#all-sites` lands on its setting once the fields render. */
-  async function scrollToLocationHash() {
+  /** A link such as the popup's `#all-sites` opens its pane and lands on the setting. */
+  async function showLocationHash() {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id.length === 0) return;
+    const pane = SECTIONS.some((section) => section.id === id) ? id : PANE_OF_ANCHOR[id];
+    activeSection = pane ?? 's-translate';
     await tick();
-    document.getElementById(id)?.scrollIntoView();
+    if (pane && pane !== id) document.getElementById(id)?.scrollIntoView();
+    else window.scrollTo(0, 0);
   }
 
   async function loadRules() {
@@ -229,7 +312,9 @@
     void settleCaptionEnableIntent().then((settled) => {
       if (settled.applied) void loadStoredSettings();
     });
-    void loadStoredSettings().then(scrollToLocationHash);
+    void loadStoredSettings().then(showLocationHash);
+    const onHashChange = () => void showLocationHash();
+    window.addEventListener('hashchange', onHashChange);
     void loadRules();
     const refreshEngine = () => {
       void requestEngineStatus().then((status) => {
@@ -263,450 +348,835 @@
     return () => {
       unsubscribe();
       unsubscribeRules();
+      window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener(SHARED_FOLDER_CHANGED_EVENT, onFolderChanged);
       browser.runtime.onMessage.removeListener(onMessage);
     };
   });
 </script>
 
-<main class="page">
-  <header class="page-header">
-    <p class="eyebrow">{t('optionsTitle')}</p>
-    <h1>{t('extensionName')}</h1>
-    <p class="muted">{t('optionsLead')}</p>
-  </header>
+{#snippet icon(paths: readonly string[])}
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    {#each paths as d (d)}
+      <path {d} />
+    {/each}
+  </svg>
+{/snippet}
 
-  <section class="panel">
-    <h2>{t('settingsLabel')}</h2>
-    {#if settings}
-      <SettingsFields
-        {settings}
-        {uiLanguage}
-        onChange={updateSettings}
-        onPermissionDenied={() => {
-          permissionError = true;
-        }}
-      />
-      <p class="muted help">{t('optionsDefaultHint')}</p>
-      {#if settingsError === 'save'}
-        <p class="error" role="alert">{t('errorSaveSettings')}</p>
-      {/if}
-    {:else if settingsError === 'load'}
-      <p class="error" role="alert">{t('errorSettings')}</p>
-      <button class="link-button" type="button" onclick={loadStoredSettings}>{t('retry')}</button>
-    {:else}
-      <p class="muted">{t('statusChecking')}</p>
-    {/if}
-  </section>
-
-  <section class="panel">
-    <h2>{t('shortcutHeading')}</h2>
-    <p class="muted help">{t(isFirefoxBuild() ? 'shortcutHelpFirefox' : 'shortcutHelp')}</p>
-    <p class="muted help">{t('composeHelp')}</p>
-    <ShortcutSettings
-      enabled={settings?.shortcutsEnabled}
-      onToggle={(command, on) => {
-        void updateSettings({ shortcutsEnabled: { [command]: on } });
-      }}
-    />
-  </section>
-
-  <section class="panel">
-    <h2>{t('siteRulesHeading')}</h2>
-    <p class="muted help">{t('optionsSiteLive')}</p>
-    {#if siteList.length === 0}
-      <p class="muted">{t('noSiteRules')}</p>
-    {:else}
-      <ul class="sites">
-        {#each siteList as rule (rule.host)}
-          <li>
-            <span class="site-host">{rule.host}</span>
-            <div class="site-controls">
-              <LanguageField
-                value={rule.targetLanguage ?? settings?.targetLanguage ?? 'en'}
-                {uiLanguage}
-                onChange={(language: TargetLanguage) => {
-                  void patchSite(rule.host, { targetLanguage: language });
-                }}
-              />
-              <label class="field">
-                <span>{t('displayLabel')}</span>
-                <select
-                  aria-label={`${rule.host} ${t('displayLabel')}`}
-                  value={rule.display ?? settings?.display ?? 'replace'}
-                  onchange={(event) => {
-                    const select = event.currentTarget as HTMLSelectElement;
-                    void patchSite(rule.host, {
-                      display: select.value === 'bilingual' ? 'bilingual' : 'replace',
-                    });
-                  }}
-                >
-                  <option value="replace">{t('displayReplace')}</option>
-                  <option value="bilingual">{t('displayBilingual')}</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>{t('siteRulesHeading')}</span>
-                <select
-                  aria-label={`${rule.host} ${t('siteRulesHeading')}`}
-                  value={rule.auto}
-                  onchange={(event) => {
-                    const select = event.currentTarget as HTMLSelectElement;
-                    const auto =
-                      select.value === 'always' || select.value === 'never' ? select.value : 'ask';
-                    void changeAuto(rule.host, auto);
-                  }}
-                >
-                  <option value="ask">{t('siteRuleAsk')}</option>
-                  <option value="always">{t('siteRuleAlways')}</option>
-                  <option value="never">{t('siteRuleNever')}</option>
-                </select>
-              </label>
-              <button
-                class="button secondary site-remove"
-                type="button"
-                aria-label={`${rule.host} ${t('siteRuleRemove')}`}
-                onclick={() => {
-                  void removeSite(rule.host);
-                }}
-              >
-                {t('siteRuleRemove')}
-              </button>
-            </div>
-          </li>
-        {/each}
-      </ul>
-    {/if}
-    {#if permissionError}
-      <p class="error" role="alert">{t('errorPermission')}</p>
-    {/if}
-    <form
-      class="add-site"
-      onsubmit={(event) => {
-        event.preventDefault();
-        void addSite();
-      }}
-    >
-      <label>
-        <span>{t('siteHostLabel')}</span>
-        <input bind:value={hostInput} autocomplete="off" spellcheck="false" />
-      </label>
-      <button class="button secondary" type="submit">{t('glossaryAddSite')}</button>
-    </form>
-    {#if hostError}
-      <p class="error" role="alert">{t('siteHostInvalid')}</p>
-    {/if}
-  </section>
-
-  <section class="panel">
-    <h2>{t('glossaryHeading')}</h2>
-    <p id="glossary-help" class="muted help">{t('glossaryHelp')}</p>
-    <label class="field">
-      <span>{t('glossaryScopeLabel')}</span>
-      <select bind:value={glossaryScope}>
-        <option value="global">{t('glossaryGlobal')}</option>
-        {#each siteList as rule (rule.host)}
-          <option value={rule.host}>{rule.host}</option>
-        {/each}
-      </select>
-    </label>
-    <GlossaryEditor
-      entries={glossaryEntries}
-      describedBy="glossary-help"
-      onChange={(entries) => void saveGlossary(entries)}
-    />
-  </section>
-
-  <section class="panel">
-    <h2>{t('modelHeading')}</h2>
-    <ModelManager />
-    <ModelFolderSettings />
-    {#if showSlow}
-      <p class="muted help">{t('slowDeviceHint')}</p>
-    {/if}
-    <div class="cache-row">
-      <button class="button secondary" type="button" onclick={clearCache}>{t('cacheClear')}</button>
-      {#if cacheState === 'cleared'}
-        <p class="muted" role="status">{t('cacheCleared')}</p>
-      {:else if cacheState === 'failed'}
-        <p class="error" role="alert">{t('cacheClearFailed')}</p>
-      {/if}
+<div class="page">
+  <nav class="sidebar" aria-label={t('optionsNavLabel')}>
+    <div class="brand">
+      <img class="app-icon" src="/icon/48.png" alt="" width="28" height="28" />
+      <h1>{t('extensionShortName')}</h1>
     </div>
-  </section>
-
-  <section class="panel" id="engine-settings">
-    <h2>{t('engineHeading')}</h2>
-    {#if settings}
-      {@const current = settings}
-      <LocalServerSettings settings={current} onUpdate={updateSettings}>
-        {#snippet builtin()}
-          <div class="engine-card">
-            <label class="field">
-              <span>{t('tierLabel')}</span>
-              <select value={current.tier} onchange={changeTier}>
-                <option value="auto">{t('tierAuto')}</option>
-                <option value="g">{t('tierGpu')}</option>
-                {#if isFirefoxBuild()}
-                  <option value="c1">{t('tierCpu1')}</option>
-                {:else}
-                  <option value="c8">{t('tierCpu8')}</option>
-                  <option value="c4">{t('tierCpu4')}</option>
-                {/if}
-              </select>
-            </label>
-            <p class="note">{t('tierHelp')}</p>
-            <label class="field">
-              <span>{t('idleLabel')}</span>
-              <select value={String(current.idleMinutes)} onchange={changeIdle}>
-                <option value="1">{t('idle1')}</option>
-                <option value="5">{t('idle5')}</option>
-                <option value="15">{t('idle15')}</option>
-                <option value="0">{t('idleNever')}</option>
-              </select>
-            </label>
-          </div>
-        {/snippet}
-      </LocalServerSettings>
-    {/if}
-    <h3>{t('diagHeading')}</h3>
-    {#if settings?.engineSource === 'local-server'}
-      <dl class="diag">
-        <div>
-          <dt>{t('diagBackend')}</dt>
-          <dd>{t('diagBackendLocalServer')}</dd>
-        </div>
-        <div>
-          <dt>{t('diagConcurrent')}</dt>
-          <dd>
-            {engine?.engineSource === 'local-server'
-              ? (engine.parallel ?? settings.localServerParallel)
-              : settings.localServerParallel}
-          </dd>
-        </div>
-      </dl>
-    {:else}
-      <dl class="diag">
-        <div>
-          <dt>{t('diagRuntime')}</dt>
-          <dd class="runtime">{engineLine}</dd>
-        </div>
-        <div>
-          <dt>{t('diagBackend')}</dt>
-          <dd>
-            {engine?.backend === 'webgpu'
-              ? t('diagBackendGpu')
-              : engine?.backend === 'cpu-wasm'
-                ? t('diagBackendCpu')
-                : t('diagBackendUnknown')}
-          </dd>
-        </div>
-        <div>
-          <dt>{t('diagThreads')}</dt>
-          <dd>{engine?.threads ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>{t('diagParallel')}</dt>
-          <dd>{engine?.parallel ?? '—'}</dd>
-        </div>
-      </dl>
-      <p class="muted help">{t('diagRateHint')}</p>
-      <EngineStatusView {capabilities} failed={capabilitiesFailed} detailed />
-      <GpuDiagnosticView diagnostic={engine?.gpuDiagnostic} />
-    {/if}
-  </section>
-
-  <section class="panel">
-    <h2>{t('privacyHeading')}</h2>
-    <p>{t('privacyBody')}</p>
-    <p class="muted">{t('privacyBodyLocalServer')}</p>
-    <p class="muted">{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
-    <ul class="links">
+    <ul>
+      {#each SECTIONS as section (section.id)}
+        <li>
+          <a href="#{section.id}" aria-current={activeSection === section.id ? 'page' : undefined}>
+            {@render icon(section.icon)}
+            {t(section.label)}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <ul class="sidebar-extra">
       <li>
-        <a href={projectLinks.privacy} target="_blank" rel="noreferrer">{t('privacyPolicyLink')}</a>
-      </li>
-      <li>
-        <a href={projectLinks.source} target="_blank" rel="noreferrer">{t('sourceCodeLink')}</a>
+        <button type="button" onclick={openTyped}>
+          {@render icon(['M4 7V4h16v3', 'M9 20h6', 'M12 4v16'])}
+          <span class="grow">{t('optionsNavTyped')}</span>
+          {@render icon([
+            'M14 4h6v6',
+            'M20 4l-9 9',
+            'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+          ])}
+        </button>
       </li>
     </ul>
-  </section>
+    {#if actionFailed}
+      <p class="error" role="alert">{t('errorAction')}</p>
+    {/if}
+  </nav>
 
-  <section class="panel">
-    <h2>{t('licensesHeading')}</h2>
-    <p>{t('licensesBody')}</p>
-    <h3>{t('onboardingCommercialHeading')}</h3>
-    <div class="terms">
-      <div>
-        <h4>{t('onboardingPersonalHeading')}</h4>
-        <p class="muted">{t('onboardingPersonalBody')}</p>
+  <main class="content">
+    {#if modelMissing && settings?.engineSource !== 'local-server'}
+      <div class="prompt" role="status">
+        {@render icon(['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5'])}
+        <div class="prompt-text">
+          <span class="prompt-title">{t('optionsModelMissing')}</span>
+        </div>
+        {#if activeSection !== 's-model'}
+          <a class="button" href="#s-model">{t('optionsOpenModels')}</a>
+        {/if}
       </div>
-      <div>
-        <h4>{t('onboardingCommercialHeading2')}</h4>
-        <p class="muted">{t('onboardingCommercialBody')}</p>
-        <ul class="conditions">
-          <li>{t('onboardingCommercialRegistration')}</li>
-          <li>{t('onboardingCommercialRevenue')}</li>
-        </ul>
+    {/if}
+    {#if settingsError === 'save'}
+      <p class="error" role="alert">{t('errorSaveSettings')}</p>
+    {/if}
+    {#if settingsError === 'load'}
+      <div class="load-error">
+        <p class="error" role="alert">{t('errorSettings')}</p>
+        <button class="link-button" type="button" onclick={loadStoredSettings}>
+          {t('retry')}
+        </button>
       </div>
-      <div>
-        <h4>{t('onboardingCommercialUnmetHeading')}</h4>
-        <p class="muted">{t('onboardingCommercialUnmetBody')}</p>
-      </div>
+    {/if}
+
+    <div class="pane" id="pane-s-translate" hidden={activeSection !== 's-translate'}>
+      <section aria-labelledby="h-translate">
+        <div class="section-head">
+          <h2 id="h-translate">{@render icon(ICONS.translate)}{t('optionsNavTranslate')}</h2>
+        </div>
+        {#if settings}
+          <TranslationSettings {settings} {uiLanguage} onChange={updateSettings} />
+        {:else if settingsError !== 'load'}
+          <p class="muted">{t('statusChecking')}</p>
+        {/if}
+      </section>
+      <section aria-labelledby="h-glossary">
+        <div class="section-head">
+          <h2 id="h-glossary">{@render icon(ICONS.glossary)}{t('glossaryHeading')}</h2>
+        </div>
+        <div class="group">
+          <div class="setting">
+            <label class="setting-label" for="glossary-scope">{t('glossaryScopeLabel')}</label>
+            <select id="glossary-scope" bind:value={glossaryScope}>
+              <option value="global">{t('glossaryGlobal')}</option>
+              {#each siteList as rule (rule.host)}
+                <option value={rule.host}>{rule.host}</option>
+              {/each}
+            </select>
+          </div>
+          <div class="setting stack">
+            <span class="setting-desc" id="glossary-help">{t('glossaryHelp')}</span>
+            <GlossaryEditor
+              entries={glossaryEntries}
+              describedBy="glossary-help"
+              onChange={(entries) => void saveGlossary(entries)}
+            />
+          </div>
+        </div>
+      </section>
     </div>
-    <p class="muted">{t('onboardingAgeNotice')}</p>
-    <details class="more">
-      <summary>{t('onboardingOtherLicenses')}</summary>
-      <ul class="links">
-        <li>
-          <a href={officialLinks.licenseJa} target="_blank" rel="noreferrer">
-            {t('plamoOfficialLicenseJa')}
-          </a>
-        </li>
-        <li>
-          <a href={officialLinks.licenseEn} target="_blank" rel="noreferrer">
-            {t('plamoOfficialLicenseEn')}
-          </a>
-        </li>
-        <li>
-          <a href={officialLinks.registration} target="_blank" rel="noreferrer">
-            {t('plamoRegistrationLink')}
-          </a>
-        </li>
-        <li>
-          <a href={licenseLinks.plamoJa} target="_blank" rel="noreferrer">{t('licensePlaMoJa')}</a>
-        </li>
-        <li>
-          <a href={licenseLinks.plamoEn} target="_blank" rel="noreferrer">{t('licensePlaMoEn')}</a>
-        </li>
-        <li><a href={licenseLinks.mit} target="_blank" rel="noreferrer">{t('licenseMit')}</a></li>
-        <li>
-          <a href={licenseLinks.notice} target="_blank" rel="noreferrer">{t('licenseNotice')}</a>
-        </li>
-      </ul>
-    </details>
-    <p class="muted">{t('licenseModelNote')}</p>
-  </section>
 
-  <div class="actions">
-    <button class="button" type="button" onclick={openOnboarding}>{t('openOnboarding')}</button>
-    <button class="button secondary" type="button" onclick={openTyped}>{t('openTyped')}</button>
-  </div>
-  {#if actionFailed}
-    <p class="error" role="alert">{t('errorAction')}</p>
-  {/if}
+    <div class="pane" id="pane-s-sites" hidden={activeSection !== 's-sites'}>
+      <section aria-labelledby="h-sites">
+        <div class="section-head">
+          <h2 id="h-sites">{@render icon(ICONS.sites)}{t('optionsNavSites')}</h2>
+        </div>
+        <div class="group">
+          <AllSitesSetting
+            onPermissionDenied={() => {
+              permissionError = true;
+            }}
+          />
+          <div class="setting stack">
+            <span class="setting-label">{t('siteRulesHeading')}</span>
+            {#if siteList.length === 0}
+              <p class="muted">{t('noSiteRules')}</p>
+            {:else}
+              <table class="sites">
+                <thead>
+                  <tr>
+                    <th scope="col">{t('siteHostLabel')}</th>
+                    <th scope="col">{t('targetLanguageLabel')}</th>
+                    <th scope="col">{t('displayLabel')}</th>
+                    <th scope="col">{t('siteRuleAutoLabel')}</th>
+                    <th scope="col">
+                      <span class="visually-hidden">{t('siteRuleRemove')}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {#each siteList as rule (rule.host)}
+                    <tr>
+                      <th scope="row" class="site-host">{rule.host}</th>
+                      <td class="site-language">
+                        <LanguageField
+                          value={rule.targetLanguage ?? settings?.targetLanguage ?? 'en'}
+                          {uiLanguage}
+                          onChange={(language: TargetLanguage) => {
+                            void patchSite(rule.host, { targetLanguage: language });
+                          }}
+                        />
+                      </td>
+                      <td>
+                        <select
+                          aria-label={`${rule.host} ${t('displayLabel')}`}
+                          value={rule.display ?? settings?.display ?? 'replace'}
+                          onchange={(event) => {
+                            const select = event.currentTarget as HTMLSelectElement;
+                            void patchSite(rule.host, {
+                              display: select.value === 'bilingual' ? 'bilingual' : 'replace',
+                            });
+                          }}
+                        >
+                          <option value="replace">{t('displayReplace')}</option>
+                          <option value="bilingual">{t('displayBilingual')}</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select
+                          aria-label={`${rule.host} ${t('siteRuleAutoLabel')}`}
+                          value={rule.auto}
+                          onchange={(event) => {
+                            const select = event.currentTarget as HTMLSelectElement;
+                            const auto =
+                              select.value === 'always' || select.value === 'never'
+                                ? select.value
+                                : 'ask';
+                            void changeAuto(rule.host, auto);
+                          }}
+                        >
+                          <option value="ask">{t('siteRuleAsk')}</option>
+                          <option value="always">{t('siteRuleAlways')}</option>
+                          <option value="never">{t('siteRuleNever')}</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button
+                          class="link-button site-remove"
+                          type="button"
+                          aria-label={`${rule.host} ${t('siteRuleRemove')}`}
+                          onclick={() => {
+                            void removeSite(rule.host);
+                          }}
+                        >
+                          {t('siteRuleRemove')}
+                        </button>
+                      </td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            {/if}
+            {#if permissionError}
+              <p class="error" role="alert">{t('errorPermission')}</p>
+            {/if}
+            <form
+              class="add-site"
+              onsubmit={(event) => {
+                event.preventDefault();
+                void addSite();
+              }}
+            >
+              <input
+                type="text"
+                bind:value={hostInput}
+                aria-label={t('siteHostLabel')}
+                placeholder="example.com"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="button secondary" type="submit">{t('glossaryAddSite')}</button>
+            </form>
+            {#if hostError}
+              <p class="error" role="alert">{t('siteHostInvalid')}</p>
+            {/if}
+          </div>
+        </div>
+      </section>
+    </div>
 
-  <footer class="footer">
-    <p class="notice">{t('machineTranslationNotice')}</p>
-    <p class="notice">{t('unofficialNotice')}</p>
-  </footer>
-</main>
+    <div class="pane" id="pane-s-compose" hidden={activeSection !== 's-compose'}>
+      <section aria-labelledby="h-compose">
+        <div class="section-head">
+          <h2 id="h-compose">{@render icon(ICONS.compose)}{t('optionsNavCompose')}</h2>
+        </div>
+        {#if settings}
+          <ComposeSettings {settings} {uiLanguage} onChange={updateSettings} />
+        {/if}
+      </section>
+    </div>
+
+    <div class="pane" id="pane-s-media" hidden={activeSection !== 's-media'}>
+      <section aria-labelledby="h-mail">
+        <div class="section-head">
+          <h2 id="h-mail">{@render icon(ICONS.mail)}{t('optionsNavMail')}</h2>
+        </div>
+        {#if settings}
+          <MailSettings
+            {settings}
+            {uiLanguage}
+            onChange={updateSettings}
+            onPermissionDenied={() => {
+              permissionError = true;
+            }}
+          />
+        {/if}
+      </section>
+      <section aria-labelledby="h-captions">
+        <div class="section-head">
+          <h2 id="h-captions">{@render icon(ICONS.captions)}{t('optionsNavCaptions')}</h2>
+        </div>
+        {#if settings}
+          <CaptionSettings
+            {settings}
+            onChange={updateSettings}
+            onPermissionDenied={() => {
+              permissionError = true;
+            }}
+          />
+        {/if}
+      </section>
+    </div>
+
+    <div class="pane" id="pane-s-shortcuts" hidden={activeSection !== 's-shortcuts'}>
+      <section aria-labelledby="h-shortcuts">
+        <div class="section-head">
+          <h2 id="h-shortcuts">{@render icon(ICONS.shortcuts)}{t('shortcutHeading')}</h2>
+        </div>
+        <div class="group shortcuts">
+          <ShortcutSettings
+            enabled={settings?.shortcutsEnabled}
+            onToggle={(command, on) => {
+              void updateSettings({ shortcutsEnabled: { [command]: on } });
+            }}
+          />
+        </div>
+      </section>
+    </div>
+
+    <div class="pane" id="pane-s-model" hidden={activeSection !== 's-model'}>
+      <section aria-labelledby="h-model">
+        <div class="section-head">
+          <h2 id="h-model">{@render icon(ICONS.model)}{t('modelHeading')}</h2>
+        </div>
+        <div class="group padded">
+          <ModelManager
+            onMissingChange={(missing) => {
+              modelMissing = missing;
+            }}
+          />
+          <ModelFolderSettings />
+          {#if showSlow}
+            <p class="muted help">{t('slowDeviceHint')}</p>
+          {/if}
+          <div class="setting cache-row">
+            <div class="setting-text">
+              <span class="setting-label">{t('cacheLabel')}</span>
+              {#if cacheState === 'cleared'}
+                <span class="setting-desc" role="status">{t('cacheCleared')}</span>
+              {:else if cacheState === 'failed'}
+                <span class="error" role="alert">{t('cacheClearFailed')}</span>
+              {/if}
+            </div>
+            <button class="button secondary" type="button" onclick={clearCache}>
+              {t('cacheClear')}
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="engine-settings" aria-labelledby="h-engine">
+        <div class="section-head">
+          <h2 id="h-engine">{@render icon(ICONS.engine)}{t('engineHeading')}</h2>
+        </div>
+        <div class="group padded">
+          {#if settings}
+            {@const current = settings}
+            <LocalServerSettings settings={current} onUpdate={updateSettings}>
+              {#snippet builtin()}
+                <div class="engine-rows">
+                  <div class="setting">
+                    <div class="setting-text">
+                      <label class="setting-label" for="engine-tier">{t('tierLabel')}</label>
+                    </div>
+                    <select id="engine-tier" value={current.tier} onchange={changeTier}>
+                      <option value="auto">{t('tierAuto')}</option>
+                      <option value="g">{t('tierGpu')}</option>
+                      {#if isFirefoxBuild()}
+                        <option value="c1">{t('tierCpu1')}</option>
+                      {:else}
+                        <option value="c8">{t('tierCpu8')}</option>
+                        <option value="c4">{t('tierCpu4')}</option>
+                      {/if}
+                    </select>
+                  </div>
+                  <div class="setting">
+                    <label class="setting-label" for="engine-idle">{t('idleLabel')}</label>
+                    <select
+                      id="engine-idle"
+                      value={String(current.idleMinutes)}
+                      onchange={changeIdle}
+                    >
+                      <option value="1">{t('idle1')}</option>
+                      <option value="5">{t('idle5')}</option>
+                      <option value="15">{t('idle15')}</option>
+                      <option value="0">{t('idleNever')}</option>
+                    </select>
+                  </div>
+                </div>
+              {/snippet}
+            </LocalServerSettings>
+          {/if}
+          <details class="diag-fold more-info">
+            <summary>{t('diagHeading')}</summary>
+            {#if settings?.engineSource === 'local-server'}
+              <dl class="diag">
+                <div>
+                  <dt>{t('diagBackend')}</dt>
+                  <dd>{t('diagBackendLocalServer')}</dd>
+                </div>
+                <div>
+                  <dt>{t('diagConcurrent')}</dt>
+                  <dd>
+                    {engine?.engineSource === 'local-server'
+                      ? (engine.parallel ?? settings.localServerParallel)
+                      : settings.localServerParallel}
+                  </dd>
+                </div>
+              </dl>
+            {:else}
+              <dl class="diag">
+                <div>
+                  <dt>{t('diagRuntime')}</dt>
+                  <dd class="runtime">{engineLine}</dd>
+                </div>
+                <div>
+                  <dt>{t('diagBackend')}</dt>
+                  <dd>
+                    {engine?.backend === 'webgpu'
+                      ? t('diagBackendGpu')
+                      : engine?.backend === 'cpu-wasm'
+                        ? t('diagBackendCpu')
+                        : t('diagBackendUnknown')}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t('diagThreads')}</dt>
+                  <dd>{engine?.threads ?? '—'}</dd>
+                </div>
+                <div>
+                  <dt>{t('diagParallel')}</dt>
+                  <dd>{engine?.parallel ?? '—'}</dd>
+                </div>
+              </dl>
+              <p class="muted help">{t('diagRateHint')}</p>
+              <EngineStatusView {capabilities} failed={capabilitiesFailed} detailed />
+              <GpuDiagnosticView diagnostic={engine?.gpuDiagnostic} />
+            {/if}
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <div class="pane" id="pane-s-about" hidden={activeSection !== 's-about'}>
+      <section aria-labelledby="h-about">
+        <div class="section-head">
+          <h2 id="h-about">{@render icon(ICONS.about)}{t('optionsNavAbout')}</h2>
+        </div>
+        <div class="group about">
+          <div class="setting">
+            <div class="setting-text">
+              <span class="setting-label">{t('privacyHeading')}</span>
+              <span class="setting-desc">{t('privacyBody')}</span>
+              <details class="more-info">
+                <summary>{t('optionsMore')}</summary>
+                <p>{t('privacyBodyLocalServer')}</p>
+                <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
+              </details>
+            </div>
+            <a
+              class="button secondary"
+              href={projectLinks.privacy}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t('privacyPolicyLink')}
+            </a>
+          </div>
+          <div class="setting">
+            <div class="setting-text">
+              <span class="setting-label">{t('licensesHeading')}</span>
+              <details class="more-info">
+                <summary>{t('onboardingCommercialHeading')}</summary>
+                <div class="terms">
+                  <div>
+                    <h4>{t('onboardingPersonalHeading')}</h4>
+                    <p class="muted">{t('onboardingPersonalBody')}</p>
+                  </div>
+                  <div>
+                    <h4>{t('onboardingCommercialHeading2')}</h4>
+                    <p class="muted">{t('onboardingCommercialBody')}</p>
+                    <ul class="conditions">
+                      <li>{t('onboardingCommercialRegistration')}</li>
+                      <li>{t('onboardingCommercialRevenue')}</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>{t('onboardingCommercialUnmetHeading')}</h4>
+                    <p class="muted">{t('onboardingCommercialUnmetBody')}</p>
+                  </div>
+                  <p class="muted">{t('onboardingAgeNotice')}</p>
+                  <p class="muted">{t('licenseModelNote')}</p>
+                </div>
+              </details>
+              <details class="more-info">
+                <summary>{t('onboardingOtherLicenses')}</summary>
+                <ul class="links">
+                  <li>
+                    <a href={officialLinks.licenseJa} target="_blank" rel="noreferrer">
+                      {t('plamoOfficialLicenseJa')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={officialLinks.licenseEn} target="_blank" rel="noreferrer">
+                      {t('plamoOfficialLicenseEn')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={officialLinks.registration} target="_blank" rel="noreferrer">
+                      {t('plamoRegistrationLink')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={licenseLinks.plamoJa} target="_blank" rel="noreferrer">
+                      {t('licensePlaMoJa')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={licenseLinks.plamoEn} target="_blank" rel="noreferrer">
+                      {t('licensePlaMoEn')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={licenseLinks.mit} target="_blank" rel="noreferrer">
+                      {t('licenseMit')}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={licenseLinks.notice} target="_blank" rel="noreferrer">
+                      {t('licenseNotice')}
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </div>
+          </div>
+          <div class="setting">
+            <span class="setting-label">{t('sourceCodeLink')}</span>
+            <a class="button secondary" href={projectLinks.source} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </div>
+          <div class="setting">
+            <span class="setting-label">{t('optionsOnboardingLabel')}</span>
+            <button class="button secondary" type="button" onclick={openOnboarding}>
+              {t('optionsOpen')}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p class="notice">{t('machineTranslationNotice')}</p>
+      <p class="notice">{t('unofficialNotice')}</p>
+    </footer>
+  </main>
+</div>
 
 <style>
   .page {
     display: grid;
-    gap: var(--space-4);
-    max-width: 640px;
-    margin: 0 auto;
-    padding: var(--space-6) var(--space-5);
+    grid-template-columns: 256px minmax(0, 1fr);
+    min-height: 100vh;
   }
 
-  .page-header,
-  .field,
-  .add-site {
-    display: grid;
-    gap: var(--space-1);
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100vh;
+    padding: var(--space-4) var(--space-3) var(--space-4) 0;
+    overflow-y: auto;
   }
 
-  .eyebrow {
-    color: var(--accent-strong);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    padding: 0 var(--space-5);
+  }
+
+  .app-icon {
+    flex: none;
+    border-radius: 6px;
   }
 
   h1 {
-    font-size: 22px;
+    font-size: 20px;
+    font-weight: 600;
     line-height: 1.3;
   }
 
-  h2 {
-    margin-bottom: var(--space-3);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .help {
-    margin-bottom: var(--space-3);
-  }
-
-  .engine-card {
+  .sidebar ul {
     display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
-    padding: var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    gap: 2px;
+  }
+
+  .sidebar-extra {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .sidebar a,
+  .sidebar button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: 40px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: 0 999px 999px 0;
+    background: none;
+    color: var(--text);
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .sidebar a:hover,
+  .sidebar button:hover {
     background: var(--surface-muted);
   }
 
-  .engine-card .note {
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-
-  .engine-card .field {
-    gap: var(--space-2);
-  }
-
-  h3 {
-    margin: var(--space-4) 0 var(--space-2);
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  h4 {
-    margin: 0 0 var(--space-1);
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .terms {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .terms .conditions {
-    display: grid;
-    gap: var(--space-1);
-    margin-top: var(--space-2);
-    padding-left: 18px;
-    list-style: disc;
-  }
-
-  .more {
-    margin-top: var(--space-3);
-  }
-
-  .more > summary {
-    cursor: pointer;
+  .sidebar a[aria-current='page'] {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
     color: var(--accent-strong);
     font-weight: 600;
   }
 
-  .more .links {
-    margin-top: var(--space-2);
+  .sidebar button .icon:last-child {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+  }
+
+  .icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .content {
+    justify-self: center;
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 720px;
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+
+  .prompt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: calc(36px + 2 * var(--space-4));
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow:
+      0 1px 2px rgb(15 23 32 / 0.12),
+      0 1px 3px 1px rgb(15 23 32 / 0.06);
+  }
+
+  .prompt > .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+  }
+
+  .prompt-text {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+  }
+
+  .prompt-title {
+    font-size: 14px;
+  }
+
+  .prompt .button {
+    min-height: 36px;
+    padding-block: 0;
+    text-decoration: none;
+  }
+
+  .about a.button {
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .about a[target='_blank']::after {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 3px;
+    vertical-align: -1px;
+    background: currentColor;
+    content: '';
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .pane {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .pane[hidden] {
+    display: none;
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-3);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .section-head {
+    display: grid;
+    gap: 2px;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  h2 .icon {
+    color: var(--muted);
+  }
+
+  .group.shortcuts > * + * {
+    border-top: 0;
+  }
+
+  .group.padded {
+    gap: 0;
+  }
+
+  .group.padded > * + * {
+    border-top: 0;
+  }
+
+  .sites {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .sites th,
+  .sites td {
+    padding: 6px 8px 6px 0;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .sites thead th {
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .sites .site-host {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .sites select,
+  .site-language :global(select) {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .site-language :global(.field > span) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .add-site {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) auto;
+    justify-content: start;
+    gap: var(--space-2);
+  }
+
+  .add-site input {
+    width: auto;
+    height: 36px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .load-error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .cache-row {
+    border-top: 1px solid var(--hairline) !important;
+  }
+
+  .engine-rows {
+    display: grid;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .engine-rows .setting + .setting {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .diag-fold {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--hairline) !important;
+  }
+
+  .diag-fold > summary {
+    font-size: 14px;
   }
 
   .diag {
     display: grid;
     gap: var(--space-2);
-    margin-bottom: var(--space-3);
+    margin: var(--space-3) 0;
   }
 
   .diag div {
@@ -729,95 +1199,64 @@
     white-space: pre-line;
   }
 
-  .sites {
+  .about p {
+    white-space: pre-line;
+  }
+
+  h4 {
+    margin: 0 0 var(--space-1);
+    font-size: 13px;
+  }
+
+  .terms {
     display: grid;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
-  }
-
-  .sites li {
-    display: grid;
-    gap: var(--space-2);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .site-host {
-    font-weight: 700;
-  }
-
-  .site-controls {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .site-remove {
-    justify-self: start;
-  }
-
-  .add-site {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: var(--space-3);
+    margin-top: var(--space-2);
   }
 
-  .add-site {
-    align-items: end;
-    margin-top: var(--space-3);
-  }
-
-  .add-site label,
-  .field {
+  .terms .conditions {
     display: grid;
-    flex: 1;
     gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-left: 18px;
+    list-style: disc;
   }
 
-  .field > span,
-  .add-site span {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  select,
-  input {
-    width: 100%;
-    padding: 7px 9px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text);
+  .more-info .links {
+    margin-top: var(--space-2);
   }
 
   .links {
-    display: grid;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
-  }
-
-  .actions {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .cache-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
-  }
-
-  .cache-row p {
-    margin: 0;
+    gap: var(--space-1) var(--space-4);
   }
 
   .footer {
     display: grid;
     gap: var(--space-1);
+  }
+
+  @media (max-width: 860px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: static;
+      height: auto;
+      padding-right: 0;
+    }
+
+    .sidebar ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .sidebar a,
+    .sidebar button {
+      width: auto;
+      border-radius: 999px;
+    }
   }
 </style>
