@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "โมเดล OCR: ดาวน์โหลดลงบนอุปกรณ์นี้แล้ว",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "การแปล"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "นี่คือตัวอย่างป๊อปอัปการแปล"
   }
 }

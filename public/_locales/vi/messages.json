@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "Mô hình OCR: đã được tải xuống trên thiết bị này",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "Bản dịch"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "Đây là bản xem trước của cửa sổ dịch."
   }
 }

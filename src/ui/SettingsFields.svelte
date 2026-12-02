@@ -279,8 +279,8 @@
     </div>
     <div class="popup-preview" aria-hidden="true">
       <div class="popup-preview-card" style:font-size="{popupPreviewFontPx}px">
-        <p class="popup-preview-kicker">翻訳</p>
-        <p class="popup-preview-body">これは翻訳ポップアップのプレビューです。</p>
+        <p class="popup-preview-kicker">{t('optionsPopupPreviewKicker')}</p>
+        <p class="popup-preview-body">{t('optionsPopupPreviewBody')}</p>
         <p class="popup-preview-note">PLaMo</p>
       </div>
     </div>

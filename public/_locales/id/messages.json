@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "Model OCR: sudah diunduh di perangkat ini",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "Terjemahan"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "Ini adalah pratinjau popup terjemahan."
   }
 }

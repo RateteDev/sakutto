@@ -1857,5 +1857,11 @@
   "onboardingOcrReady": {
     "message": "OCR 모델: 이미 이 기기에 저장됨",
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
+  },
+  "optionsPopupPreviewKicker": {
+    "message": "번역"
+  },
+  "optionsPopupPreviewBody": {
+    "message": "번역 팝업의 미리보기입니다."
   }
 }
