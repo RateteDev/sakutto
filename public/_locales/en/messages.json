@@ -602,6 +602,12 @@
   "modelHeading": {
     "message": "Model"
   },
+  "translationModelsHeading": {
+    "message": "Translation"
+  },
+  "modelStorageHeading": {
+    "message": "Storage"
+  },
   "modelStandard": {
     "message": "Standard (0.8B)"
   },
@@ -1191,13 +1197,45 @@
     }
   },
   "composeIconSetting": {
-    "message": "Show the あA button"
+    "message": "Show the translate button in text boxes"
+  },
+  "composeHowToWatch": {
+    "message": "Watch how it works"
+  },
+  "composeIconDialogTitle": {
+    "message": "Turn on for all sites"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "When on"
+  },
+  "composeIconDialogOnItems": {
+    "message": "The translate button appears as soon as you select a text box\nThe selection translate button appears as soon as you select text\nAdding a site to automatic translation needs no per-site permission"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "When off"
+  },
+  "composeIconDialogOffItems": {
+    "message": "On every page you open, you need to start it with the shortcut or the right-click menu"
+  },
+  "composeIconDialogNote": {
+    "message": "Chrome will ask for access to all sites."
+  },
+  "composeIconDialogEnable": {
+    "message": "Turn on"
+  },
+  "composeIconDialogCancel": {
+    "message": "Cancel"
   },
   "composeTargetSetting": {
-    "message": "Target language"
+    "message": "Translate your writing into"
   },
   "composeTargetAuto": {
-    "message": "Auto"
+    "message": "Auto ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Target"
@@ -1652,7 +1690,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "On-device OCR",
+    "message": "Text recognition (OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1771,7 +1809,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "Details"
+    "message": "Learn more"
   },
   "optionsNavLabel": {
     "message": "Contents"
@@ -1783,7 +1821,7 @@
     "message": "Sites"
   },
   "optionsNavCompose": {
-    "message": "Message boxes"
+    "message": "Text box translation"
   },
   "optionsNavMail": {
     "message": "Mail"

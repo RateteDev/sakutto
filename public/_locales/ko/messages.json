@@ -1193,7 +1193,12 @@
     "message": "대상 언어"
   },
   "composeTargetAuto": {
-    "message": "자동"
+    "message": "자동 ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "대상"

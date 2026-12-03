@@ -300,8 +300,15 @@
       document.removeEventListener('visibilitychange', onVisibility);
     };
   });
+  import LineIcon from './LineIcon.svelte';
+  import { LINE_ICONS } from './line-icons';
 </script>
 
+<section class="model-block" aria-labelledby="translation-models-heading">
+<h3 class="block-title" id="translation-models-heading">
+  <LineIcon paths={LINE_ICONS.translate} />{t('translationModelsHeading')}
+</h3>
+<div class="group">
 {#if fallback}
   <p class="muted" role="status">{t('modelSelectionFallback')}</p>
 {:else if missing && !onMissingChange}
@@ -386,7 +393,7 @@
           <p class="muted">{t('runtimeLoading')}</p>
         {:else if !folderBlocked}
           <button
-            class="button"
+            class="button secondary"
             type="button"
             aria-label={`${label(id)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
             disabled={busy === id}
@@ -411,10 +418,14 @@
   {/each}
 </ul>
 
-<section class="ocr-models" aria-labelledby="ocr-models-heading">
-  <div class="ocr-head">
-    <h3 class="setting-label" id="ocr-models-heading">{t('ocrModelsHeading')}</h3>
-  </div>
+</div>
+</section>
+
+<section class="model-block" aria-labelledby="ocr-models-heading">
+  <h3 class="block-title" id="ocr-models-heading">
+    <LineIcon paths={LINE_ICONS.scanText} />{t('ocrModelsHeading')}
+  </h3>
+  <div class="group">
   {#if sharedFolderNeedsPermission(sharedFolder)}
     <p class="error" role="alert">{t('modelFolderPermissionNeeded')}</p>
   {/if}
@@ -483,23 +494,15 @@
       </li>
     {/each}
   </ul>
+  </div>
 </section>
 
 <style>
-  .ocr-models {
+  .model-block {
     display: grid;
-    border-top: 1px solid var(--hairline);
+    gap: var(--space-3);
   }
 
-  .ocr-models .models li {
-    padding-left: var(--space-5);
-  }
-
-  .ocr-head {
-    display: grid;
-    gap: 2px;
-    padding-top: var(--space-3);
-  }
 
   .models {
     display: grid;

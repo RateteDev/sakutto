@@ -371,11 +371,6 @@
       <div class="setting">
         <div class="setting-text">
           <label class="setting-label" for="model-storage">{t('modelStorageLegend')}</label>
-          <details class="more-info">
-            <summary>{t('optionsMore')}</summary>
-            <p>{t('optionsFolderHint')}</p>
-            <SharedFolderBenefits leadKey={benefits.leadKey} sizeLabel={benefits.sizeLabel} />
-          </details>
         </div>
         <select
           id="model-storage"
@@ -389,6 +384,11 @@
           <option value="browser">{t('modelStorageBrowser')}</option>
           <option value="folder">{t('modelStorageFolder')}</option>
         </select>
+        <details class="more-info read-more">
+          <summary>{t('optionsMore')}</summary>
+          <p>{t('optionsFolderHint')}</p>
+          <SharedFolderBenefits leadKey={benefits.leadKey} sizeLabel={benefits.sizeLabel} />
+        </details>
       </div>
     {:else if showFirefoxImportUi}
       {#if showFirefoxImport}
@@ -490,7 +490,6 @@
   .folder {
     display: grid;
     gap: var(--space-2);
-    border-top: 1px solid var(--hairline);
   }
 
   .progress {

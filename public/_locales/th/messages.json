@@ -1193,7 +1193,12 @@
     "message": "ภาษาปลายทาง"
   },
   "composeTargetAuto": {
-    "message": "อัตโนมัติ"
+    "message": "อัตโนมัติ ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "ปลายทาง"

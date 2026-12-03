@@ -1193,7 +1193,12 @@
     "message": "目標語言"
   },
   "composeTargetAuto": {
-    "message": "自動"
+    "message": "自動（$PAIR$）",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "目標"

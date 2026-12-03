@@ -4,6 +4,7 @@ launch-video/
 *.mp4
 !e2e/fixtures/dummy.mp4
 *.webm
+!public/help/*.webm
 *.mov
 *.mkv
 .repro/
