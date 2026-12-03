@@ -1,5 +1,5 @@
 <script lang="ts">
-  import InfoIcon from '@lucide/svelte/icons/info';
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
   import { onMount, tick } from 'svelte';
   import { browser } from 'wxt/browser';
   import {
@@ -387,7 +387,7 @@
         </select>
         <details class="more-info read-more">
           <summary>
-            <InfoIcon class="more-info-mark" size={14} />
+            <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
             <span class="icon-text">{t('optionsMore')}</span>
           </summary>
           <p>{t('optionsFolderHint')}</p>
