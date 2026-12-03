@@ -1,6 +1,6 @@
 <script lang="ts">
-  import LineIcon from './LineIcon.svelte';
-  import { LINE_ICONS } from './line-icons';
+  import LanguagesIcon from '@lucide/svelte/icons/languages';
+  import ScanTextIcon from '@lucide/svelte/icons/scan-text';
   import { onMount } from 'svelte';
   import { browser } from 'wxt/browser';
   import {
@@ -306,7 +306,7 @@
 
 <section class="model-block" aria-labelledby="translation-models-heading">
   <h3 class="block-title" id="translation-models-heading">
-    <LineIcon paths={LINE_ICONS.translate} /><span class="icon-text">
+    <LanguagesIcon size={16} /><span class="icon-text">
       {t('translationModelsHeading')}
     </span>
   </h3>
@@ -424,7 +424,7 @@
 
 <section class="model-block" aria-labelledby="ocr-models-heading">
   <h3 class="block-title" id="ocr-models-heading">
-    <LineIcon paths={LINE_ICONS.scanText} /><span class="icon-text">{t('ocrModelsHeading')}</span>
+    <ScanTextIcon size={16} /><span class="icon-text">{t('ocrModelsHeading')}</span>
   </h3>
   <div class="group">
     {#if sharedFolderNeedsPermission(sharedFolder)}

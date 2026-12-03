@@ -15,8 +15,8 @@
   import { composePairOther } from '@/shared/compose-translation';
   import { displayTargetLanguage } from '@/ui/language-label';
   import { requestAllSitesAccess, syncAllSitesContentScripts } from '@/dom/all-sites';
-  import LineIcon from '@/ui/LineIcon.svelte';
-  import { LINE_ICONS } from '@/ui/line-icons';
+  import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
+  import CircleMinusIcon from '@lucide/svelte/icons/circle-minus';
   import { allSitesAccess } from './all-sites-access.svelte';
 
   interface Props {
@@ -144,7 +144,7 @@
   <div class="compare">
     <section class="on">
       <h4>
-        <LineIcon paths={LINE_ICONS.circleCheck} /><span class="icon-text">
+        <CircleCheckIcon size={16} /><span class="icon-text">
           {t('composeIconDialogOnHeading')}
         </span>
       </h4>
@@ -156,7 +156,7 @@
     </section>
     <section class="off">
       <h4>
-        <LineIcon paths={LINE_ICONS.circleMinus} /><span class="icon-text">
+        <CircleMinusIcon size={16} /><span class="icon-text">
           {t('composeIconDialogOffHeading')}
         </span>
       </h4>

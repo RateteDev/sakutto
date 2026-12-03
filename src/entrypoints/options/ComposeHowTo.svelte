@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '@/shared/i18n';
-  import LineIcon from '@/ui/LineIcon.svelte';
-  import { LINE_ICONS } from '@/ui/line-icons';
+  import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
 
   interface Props {
     uiLanguage: string;
@@ -16,7 +15,7 @@
 </script>
 
 <button class="how-to-open" type="button" onclick={() => howTo?.showModal()}>
-  <LineIcon paths={LINE_ICONS.circlePlay} />
+  <CirclePlayIcon size={16} />
   <span class="icon-text">{t('composeHowToWatch')}</span>
 </button>
 

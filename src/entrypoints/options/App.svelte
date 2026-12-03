@@ -38,8 +38,21 @@
   import LanguageField from '@/ui/LanguageField.svelte';
   import GlossaryEditor from '@/ui/GlossaryEditor.svelte';
   import ModelFolderSettings from '@/ui/ModelFolderSettings.svelte';
-  import LineIcon from '@/ui/LineIcon.svelte';
-  import { LINE_ICONS } from '@/ui/line-icons';
+  import BookOpenIcon from '@lucide/svelte/icons/book-open';
+  import CaptionsIcon from '@lucide/svelte/icons/captions';
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+  import CpuIcon from '@lucide/svelte/icons/cpu';
+  import DownloadIcon from '@lucide/svelte/icons/download';
+  import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
+  import GlobeIcon from '@lucide/svelte/icons/globe';
+  import HardDriveIcon from '@lucide/svelte/icons/hard-drive';
+  import InfoIcon from '@lucide/svelte/icons/info';
+  import KeyboardIcon from '@lucide/svelte/icons/keyboard';
+  import LanguagesIcon from '@lucide/svelte/icons/languages';
+  import MailIcon from '@lucide/svelte/icons/mail';
+  import MessageSquareTextIcon from '@lucide/svelte/icons/message-square-text';
+  import PackageIcon from '@lucide/svelte/icons/package';
+  import TypeIcon from '@lucide/svelte/icons/type';
   import ModelManager from '@/ui/ModelManager.svelte';
   import { runtimeLabel } from '@/ui/runtime-label';
   import ShortcutSettings from '@/ui/ShortcutSettings.svelte';
@@ -61,74 +74,15 @@
     notice: browser.runtime.getURL('/licenses/NOTICE.txt'),
   };
 
-  const ICONS = {
-    translate: ['m5 8 6 6', 'm4 14 6-6 2-3', 'M2 5h12', 'M7 2h1', 'm22 22-5-10-5 10', 'M14 18h6'],
-    sites: [
-      'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20',
-      'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20',
-      'M2 12h20',
-    ],
-    compose: [
-      'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
-      'M7 8h10',
-      'M7 12h6',
-    ],
-    mail: [
-      'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
-      'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7',
-    ],
-    captions: [
-      'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
-      'M7 15h4',
-      'M15 15h2',
-      'M7 11h2',
-      'M13 11h4',
-    ],
-    shortcuts: [
-      'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
-      'M6 8h.01',
-      'M10 8h.01',
-      'M14 8h.01',
-      'M18 8h.01',
-      'M8 12h.01',
-      'M12 12h.01',
-      'M16 12h.01',
-      'M7 16h10',
-    ],
-    glossary: [
-      'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z',
-      'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
-    ],
-    model: [
-      'm7.5 4.27 9 5.15',
-      'M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z',
-      'm3.3 7 8.7 5 8.7-5',
-      'M12 22V12',
-    ],
-    engine: [
-      'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
-      'M9 9h6v6H9z',
-      'M15 2v2',
-      'M15 20v2',
-      'M2 15h2',
-      'M2 9h2',
-      'M20 15h2',
-      'M20 9h2',
-      'M9 2v2',
-      'M9 20v2',
-    ],
-    about: ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20', 'M12 16v-4', 'M12 8h.01'],
-  } as const;
-
   const SECTIONS = [
-    { id: 's-translate', label: 'optionsNavTranslate', icon: ICONS.translate },
-    { id: 's-sites', label: 'optionsNavSites', icon: ICONS.sites },
-    { id: 's-compose', label: 'optionsNavCompose', icon: ICONS.compose },
-    { id: 's-media', label: 'optionsNavMedia', icon: ICONS.mail },
-    { id: 's-shortcuts', label: 'shortcutHeading', icon: ICONS.shortcuts },
-    { id: 's-model', label: 'modelHeading', icon: ICONS.model },
-    { id: 's-about', label: 'optionsNavAbout', icon: ICONS.about },
-  ] as const satisfies readonly { id: string; label: MessageKey; icon: readonly string[] }[];
+    { id: 's-translate', label: 'optionsNavTranslate', icon: LanguagesIcon },
+    { id: 's-sites', label: 'optionsNavSites', icon: GlobeIcon },
+    { id: 's-compose', label: 'optionsNavCompose', icon: MessageSquareTextIcon },
+    { id: 's-media', label: 'optionsNavMedia', icon: MailIcon },
+    { id: 's-shortcuts', label: 'shortcutHeading', icon: KeyboardIcon },
+    { id: 's-model', label: 'modelHeading', icon: PackageIcon },
+    { id: 's-about', label: 'optionsNavAbout', icon: InfoIcon },
+  ] as const satisfies readonly { id: string; label: MessageKey; icon: typeof LanguagesIcon }[];
 
   const PANE_OF_ANCHOR: Readonly<Record<string, string>> = {
     'all-sites': 's-sites',
@@ -138,6 +92,15 @@
 
   const officialLinks = PLAMO_OFFICIAL_LINKS;
   const projectLinks = PROJECT_LINKS;
+  const licenseList = [
+    { href: officialLinks.licenseJa, label: 'plamoOfficialLicenseJa' },
+    { href: officialLinks.licenseEn, label: 'plamoOfficialLicenseEn' },
+    { href: officialLinks.registration, label: 'plamoRegistrationLink' },
+    { href: licenseLinks.plamoJa, label: 'licensePlaMoJa' },
+    { href: licenseLinks.plamoEn, label: 'licensePlaMoEn' },
+    { href: licenseLinks.mit, label: 'licenseMit' },
+    { href: licenseLinks.notice, label: 'licenseNotice' },
+  ] as const satisfies readonly { href: string; label: MessageKey }[];
 
   let settings = $state<Settings | null>(null);
   let settingsError = $state<SettingsError>(null);
@@ -371,7 +334,7 @@
       {#each SECTIONS as section (section.id)}
         <li>
           <a href="#{section.id}" aria-current={activeSection === section.id ? 'page' : undefined}>
-            <LineIcon paths={section.icon} size={18} />
+            <section.icon size={18} />
             <span class="icon-text">{t(section.label)}</span>
           </a>
         </li>
@@ -380,16 +343,9 @@
     <ul class="sidebar-extra">
       <li>
         <button type="button" onclick={openTyped}>
-          <LineIcon paths={['M4 7V4h16v3', 'M9 20h6', 'M12 4v16']} size={18} />
+          <TypeIcon size={18} />
           <span class="grow icon-text">{t('optionsNavTyped')}</span>
-          <LineIcon
-            paths={[
-              'M14 4h6v6',
-              'M20 4l-9 9',
-              'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
-            ]}
-            size={14}
-          />
+          <ExternalLinkIcon size={14} />
         </button>
       </li>
     </ul>
@@ -401,10 +357,7 @@
   <main class="content">
     {#if modelMissing && settings?.engineSource !== 'local-server'}
       <div class="prompt" role="status">
-        <LineIcon
-          paths={['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5']}
-          size={22}
-        />
+        <DownloadIcon size={22} />
         <div class="prompt-text">
           <span class="prompt-title icon-text">{t('optionsModelMissing')}</span>
         </div>
@@ -429,7 +382,7 @@
       <section aria-labelledby="h-translate">
         <div class="section-head">
           <h2 id="h-translate">
-            <LineIcon paths={ICONS.translate} size={18} /><span class="icon-text">
+            <LanguagesIcon size={18} /><span class="icon-text">
               {t('optionsNavTranslate')}
             </span>
           </h2>
@@ -443,7 +396,7 @@
       <section aria-labelledby="h-glossary">
         <div class="section-head">
           <h2 id="h-glossary">
-            <LineIcon paths={ICONS.glossary} size={18} /><span class="icon-text">
+            <BookOpenIcon size={18} /><span class="icon-text">
               {t('glossaryHeading')}
             </span>
           </h2>
@@ -474,7 +427,7 @@
       <section aria-labelledby="h-sites">
         <div class="section-head">
           <h2 id="h-sites">
-            <LineIcon paths={ICONS.sites} size={18} /><span class="icon-text">
+            <GlobeIcon size={18} /><span class="icon-text">
               {t('optionsNavSites')}
             </span>
           </h2>
@@ -597,7 +550,7 @@
       <section aria-labelledby="h-compose">
         <div class="section-head with-action">
           <h2 id="h-compose">
-            <LineIcon paths={ICONS.compose} size={18} /><span class="icon-text">
+            <MessageSquareTextIcon size={18} /><span class="icon-text">
               {t('optionsNavCompose')}
             </span>
           </h2>
@@ -613,7 +566,7 @@
       <section aria-labelledby="h-mail">
         <div class="section-head">
           <h2 id="h-mail">
-            <LineIcon paths={ICONS.mail} size={18} /><span class="icon-text">
+            <MailIcon size={18} /><span class="icon-text">
               {t('optionsNavMail')}
             </span>
           </h2>
@@ -632,7 +585,7 @@
       <section aria-labelledby="h-captions">
         <div class="section-head">
           <h2 id="h-captions">
-            <LineIcon paths={ICONS.captions} size={18} /><span class="icon-text">
+            <CaptionsIcon size={18} /><span class="icon-text">
               {t('optionsNavCaptions')}
             </span>
           </h2>
@@ -653,7 +606,7 @@
       <section aria-labelledby="h-shortcuts">
         <div class="section-head">
           <h2 id="h-shortcuts">
-            <LineIcon paths={ICONS.shortcuts} size={18} /><span class="icon-text">
+            <KeyboardIcon size={18} /><span class="icon-text">
               {t('shortcutHeading')}
             </span>
           </h2>
@@ -673,7 +626,7 @@
       <section aria-labelledby="h-model">
         <div class="section-head">
           <h2 id="h-model">
-            <LineIcon paths={ICONS.model} size={18} /><span class="icon-text">
+            <PackageIcon size={18} /><span class="icon-text">
               {t('modelHeading')}
             </span>
           </h2>
@@ -684,7 +637,7 @@
           }}
         />
         <h3 class="block-title" id="h-storage">
-          <LineIcon paths={LINE_ICONS.hardDrive} /><span class="icon-text">
+          <HardDriveIcon size={16} /><span class="icon-text">
             {t('modelStorageHeading')}
           </span>
         </h3>
@@ -711,7 +664,7 @@
       <section id="engine-settings" aria-labelledby="h-engine">
         <div class="section-head">
           <h2 id="h-engine">
-            <LineIcon paths={ICONS.engine} size={18} /><span class="icon-text">
+            <CpuIcon size={18} /><span class="icon-text">
               {t('engineHeading')}
             </span>
           </h2>
@@ -755,7 +708,10 @@
             </LocalServerSettings>
           {/if}
           <details class="diag-fold more-info">
-            <summary><span class="icon-text">{t('diagHeading')}</span></summary>
+            <summary>
+              <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
+              <span class="icon-text">{t('diagHeading')}</span>
+            </summary>
             {#if settings?.engineSource === 'local-server'}
               <dl class="diag">
                 <div>
@@ -809,7 +765,7 @@
       <section aria-labelledby="h-about">
         <div class="section-head">
           <h2 id="h-about">
-            <LineIcon paths={ICONS.about} size={18} /><span class="icon-text">
+            <InfoIcon size={18} /><span class="icon-text">
               {t('optionsNavAbout')}
             </span>
           </h2>
@@ -826,10 +782,14 @@
               target="_blank"
               rel="noreferrer"
             >
-              {t('privacyPolicyLink')}
+              {t('privacyPolicyLink')}<ExternalLinkIcon size={12} />
             </a>
             <details class="more-info read-more">
-              <summary><span class="icon-text">{t('optionsMore')}</span></summary>
+              <summary>
+                <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
+                <span class="icon-text">{t('optionsMore')}</span>
+                <InfoIcon class="more-info-mark" size={14} />
+              </summary>
               <p>{t('privacyBodyLocalServer')}</p>
               <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
             </details>
@@ -838,7 +798,10 @@
             <div class="setting-text">
               <span class="setting-label">{t('licensesHeading')}</span>
               <details class="more-info">
-                <summary><span class="icon-text">{t('onboardingCommercialHeading')}</span></summary>
+                <summary>
+                  <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
+                  <span class="icon-text">{t('onboardingCommercialHeading')}</span>
+                </summary>
                 <div class="terms">
                   <div>
                     <h4>{t('onboardingPersonalHeading')}</h4>
@@ -861,43 +824,18 @@
                 </div>
               </details>
               <details class="more-info">
-                <summary><span class="icon-text">{t('onboardingOtherLicenses')}</span></summary>
+                <summary>
+                  <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
+                  <span class="icon-text">{t('onboardingOtherLicenses')}</span>
+                </summary>
                 <ul class="links">
-                  <li>
-                    <a href={officialLinks.licenseJa} target="_blank" rel="noreferrer">
-                      {t('plamoOfficialLicenseJa')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={officialLinks.licenseEn} target="_blank" rel="noreferrer">
-                      {t('plamoOfficialLicenseEn')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={officialLinks.registration} target="_blank" rel="noreferrer">
-                      {t('plamoRegistrationLink')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={licenseLinks.plamoJa} target="_blank" rel="noreferrer">
-                      {t('licensePlaMoJa')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={licenseLinks.plamoEn} target="_blank" rel="noreferrer">
-                      {t('licensePlaMoEn')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={licenseLinks.mit} target="_blank" rel="noreferrer">
-                      {t('licenseMit')}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={licenseLinks.notice} target="_blank" rel="noreferrer">
-                      {t('licenseNotice')}
-                    </a>
-                  </li>
+                  {#each licenseList as link (link.href)}
+                    <li>
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {t(link.label)}<ExternalLinkIcon size={12} />
+                      </a>
+                    </li>
+                  {/each}
                 </ul>
               </details>
             </div>
@@ -905,7 +843,7 @@
           <div class="setting">
             <span class="setting-label">{t('sourceCodeLink')}</span>
             <a class="button secondary" href={projectLinks.source} target="_blank" rel="noreferrer">
-              GitHub
+              GitHub<ExternalLinkIcon size={12} />
             </a>
           </div>
           <div class="setting">
@@ -1000,7 +938,7 @@
     font-weight: 600;
   }
 
-  .sidebar button > :global(.line-icon:last-child) {
+  .sidebar button > :global(.lucide-icon:last-child) {
     color: var(--muted);
   }
 
@@ -1031,7 +969,7 @@
       0 1px 3px 1px rgb(15 23 32 / 0.06);
   }
 
-  .prompt > :global(.line-icon) {
+  .prompt > :global(.lucide-icon) {
     color: var(--accent);
   }
 
@@ -1054,18 +992,6 @@
   .about a.button {
     gap: 4px;
     text-decoration: none;
-  }
-
-  .about a[target='_blank']::after {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-left: 3px;
-    vertical-align: -1px;
-    background: currentColor;
-    content: '';
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
 
   .pane {
@@ -1103,7 +1029,7 @@
     line-height: 1.4;
   }
 
-  h2 > :global(.line-icon) {
+  h2 > :global(.lucide-icon) {
     color: var(--muted);
   }
 
@@ -1261,6 +1187,11 @@
     margin-top: var(--space-2);
     padding-left: 18px;
     list-style: disc;
+  }
+
+  .links a > :global(.lucide-icon) {
+    margin-left: 3px;
+    vertical-align: -1px;
   }
 
   .more-info .links {

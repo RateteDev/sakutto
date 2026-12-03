@@ -1,4 +1,5 @@
 <script lang="ts">
+  import XIcon from '@lucide/svelte/icons/x';
   import { onMount } from 'svelte';
   import { browser } from 'wxt/browser';
   import { t } from '@/shared/i18n';
@@ -129,9 +130,7 @@
                     aria-label={`${t('settingsGmailRemoveLang')} ${displayLanguage(language, uiLanguage)}`}
                     onclick={() => removeGmailLanguage(language)}
                   >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
+                    <XIcon size={12} strokeWidth={2.5} />
                   </button>
                 </li>
               {/each}
@@ -175,14 +174,5 @@
     border-radius: 50%;
     background: none;
     color: var(--muted);
-  }
-
-  .chips svg {
-    width: 12px;
-    height: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
   }
 </style>
