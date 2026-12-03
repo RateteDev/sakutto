@@ -160,13 +160,13 @@
     "message": "プライバシー"
   },
   "privacyBody": {
-    "message": "既定ではページの内容や使用状況のデータが外部のサーバーに送信されることはありません"
+    "message": "初期設定では、ページの内容や利用状況が外部サーバーに送信されることはありません。"
   },
   "privacyDestinations": {
-    "message": "この拡張機能が行う通信はモデルのダウンロードのみです\nダウンロードは huggingface.co から開始され Hugging Face の CDN に転送されます\nページの内容は送信されません\n言語パックは Chrome によってダウンロードされます\nローカルサーバーを有効にした場合は設定したアドレスにも送信されます"
+    "message": "この拡張機能が行う通信はモデルのダウンロードのみです。\nダウンロードは huggingface.co から始まり、Hugging Face の CDN 経由で行われます。\nページの内容は送信されません。\n言語パックは Chrome によってダウンロードされます。\nローカルサーバーを有効にした場合は、翻訳対象のテキストが指定したアドレスへ送信されます。"
   },
   "privacyDestinationsFirefox": {
-    "message": "この拡張機能が行う通信はモデルのダウンロードのみです\nダウンロードは huggingface.co から開始され Hugging Face の CDN に転送されます\nページの内容は送信されません\nローカルサーバーを有効にした場合は設定したアドレスにも送信されます"
+    "message": "この拡張機能が行う通信はモデルのダウンロードのみです。\nダウンロードは huggingface.co から始まり、Hugging Face の CDN 経由で行われます。\nページの内容は送信されません。\nローカルサーバーを有効にした場合は、翻訳対象のテキストが指定したアドレスへ送信されます。"
   },
   "privacyPolicyLink": {
     "message": "プライバシーポリシー"
@@ -190,7 +190,7 @@
     "message": "NOTICE"
   },
   "licenseModelNote": {
-    "message": "モデルの重みは同梱されていません\nこの端末にない場合は Hugging Face の公式リポジトリからダウンロードされます"
+    "message": "翻訳モデルは拡張機能に同梱されていません。\nこの端末に保存されていない場合は、Hugging Face の公式リポジトリからダウンロードされます。"
   },
   "openOnboarding": {
     "message": "オンボーディングを開く"
@@ -1209,13 +1209,13 @@
     "message": "オンにすると"
   },
   "composeIconDialogOnItems": {
-    "message": "入力欄を選ぶだけで翻訳ボタンが出ます\n文字を選ぶだけで選択翻訳のボタンが出ます\nサイトを自動翻訳に加えるときもサイトごとの許可がいりません"
+    "message": "入力欄を選ぶだけで翻訳ボタンが表示されます。\n文字を選ぶだけで選択翻訳のボタンが表示されます。\n自動翻訳にサイトを追加するときも、サイトごとの許可が不要になります。"
   },
   "composeIconDialogOffHeading": {
     "message": "オフのままだと"
   },
   "composeIconDialogOffItems": {
-    "message": "ページを開くたびにショートカットか右クリックのメニューで呼び出す必要があります"
+    "message": "ページを開くたびに、ショートカットまたは右クリックメニューから呼び出す必要があります。"
   },
   "composeIconDialogNote": {
     "message": "ブラウザからすべてのサイトへのアクセスの許可を求められます。"
@@ -1395,7 +1395,7 @@
     "message": "ローカルサーバー（実験的）"
   },
   "privacyBodyLocalServer": {
-    "message": "ローカルサーバーは試験運用版の機能です\n選択するとテキストは設定したアドレス（デフォルトはこの端末）にのみ送信されます\n翻訳の精度は保証されません\n内蔵エンジンとは訳が異なり誤訳が発生する場合があります\n送信されたテキストを開発者が受け取ることはありません"
+    "message": "ローカルサーバーは試験運用中の機能です。\n有効にすると、翻訳対象のテキストは指定したアドレス（初期設定はこの端末）にのみ送信されます。\n内蔵エンジンとは翻訳結果が異なり、誤訳が生じる場合があります。\n送信されたテキストを開発者が受け取ることはありません。"
   },
   "localServerLicenseNote": {
     "message": "そのサーバーに読み込む他のモデルのライセンスは利用者の責任です。PLaMo の重みは PLaMo Community License のままです。"
@@ -1653,7 +1653,7 @@
     "description": "Options toggle that asks for optional http/https host access once."
   },
   "allSitesSettingHelp": {
-    "message": "オンにするとどのページでも開いてすぐに選択翻訳を使えます",
+    "message": "オンにすると、どのページでも開いてすぐ選択翻訳を使えます。",
     "description": "One-line explanation of the all-sites toggle."
   },
   "allSitesPermissionDenied": {
@@ -1853,7 +1853,7 @@
     "message": "モデルをダウンロード"
   },
   "optionsFolderHint": {
-    "message": "権限を求められたら Chrome では「サイトアクセス時は常に許可」を選択してください\nEdge では「アクセスするたびに確認する」を選択してください（次回からは自動で許可されます）"
+    "message": "権限の確認が表示されたら、Chrome では「サイトアクセス時は常に許可」、Edge では「アクセスするたびに確認する」を選択してください（次回以降は自動で許可されます）。"
   },
   "optionsNavTyped": {
     "message": "テキスト翻訳"
