@@ -1189,7 +1189,12 @@
     "message": "Язык перевода"
   },
   "composeTargetAuto": {
-    "message": "Автоматически"
+    "message": "Автоматически ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Направление"

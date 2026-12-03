@@ -1189,7 +1189,12 @@
     "message": "Ngôn ngữ đích"
   },
   "composeTargetAuto": {
-    "message": "Tự động"
+    "message": "Tự động ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Đích"

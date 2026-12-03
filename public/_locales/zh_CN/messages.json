@@ -1189,7 +1189,12 @@
     "message": "目标语言"
   },
   "composeTargetAuto": {
-    "message": "自动"
+    "message": "自动（$PAIR$）",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "目标"

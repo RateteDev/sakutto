@@ -1189,7 +1189,12 @@
     "message": "Langue cible"
   },
   "composeTargetAuto": {
-    "message": "Automatique"
+    "message": "Automatique ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Cible"

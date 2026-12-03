@@ -1193,7 +1193,12 @@
     "message": "Zielsprache"
   },
   "composeTargetAuto": {
-    "message": "Automatisch"
+    "message": "Automatisch ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Ziel"

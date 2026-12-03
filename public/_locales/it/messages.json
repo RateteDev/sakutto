@@ -1189,7 +1189,12 @@
     "message": "Lingua di destinazione"
   },
   "composeTargetAuto": {
-    "message": "Automatico"
+    "message": "Automatico ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Destinazione"

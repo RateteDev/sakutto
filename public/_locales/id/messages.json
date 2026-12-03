@@ -1189,7 +1189,12 @@
     "message": "Bahasa tujuan"
   },
   "composeTargetAuto": {
-    "message": "Otomatis"
+    "message": "Otomatis ($PAIR$)",
+    "placeholders": {
+      "pair": {
+        "content": "$1"
+      }
+    }
   },
   "composeTargetLabel": {
     "message": "Tujuan"

@@ -38,12 +38,15 @@
   import LanguageField from '@/ui/LanguageField.svelte';
   import GlossaryEditor from '@/ui/GlossaryEditor.svelte';
   import ModelFolderSettings from '@/ui/ModelFolderSettings.svelte';
+  import LineIcon from '@/ui/LineIcon.svelte';
+  import { LINE_ICONS } from '@/ui/line-icons';
   import ModelManager from '@/ui/ModelManager.svelte';
   import { runtimeLabel } from '@/ui/runtime-label';
   import ShortcutSettings from '@/ui/ShortcutSettings.svelte';
   import LocalServerSettings from '@/ui/LocalServerSettings.svelte';
   import AllSitesSetting from './AllSitesSetting.svelte';
   import CaptionSettings from './CaptionSettings.svelte';
+  import ComposeHowTo from './ComposeHowTo.svelte';
   import ComposeSettings from './ComposeSettings.svelte';
   import MailSettings from './MailSettings.svelte';
   import TranslationSettings from './TranslationSettings.svelte';
@@ -582,8 +585,9 @@
 
     <div class="pane" id="pane-s-compose" hidden={activeSection !== 's-compose'}>
       <section aria-labelledby="h-compose">
-        <div class="section-head">
+        <div class="section-head with-action">
           <h2 id="h-compose">{@render icon(ICONS.compose)}{t('optionsNavCompose')}</h2>
+          <ComposeHowTo {uiLanguage} />
         </div>
         {#if settings}
           <ComposeSettings {settings} {uiLanguage} onChange={updateSettings} />
@@ -644,12 +648,15 @@
         <div class="section-head">
           <h2 id="h-model">{@render icon(ICONS.model)}{t('modelHeading')}</h2>
         </div>
-        <div class="group padded">
-          <ModelManager
-            onMissingChange={(missing) => {
-              modelMissing = missing;
-            }}
-          />
+        <ModelManager
+          onMissingChange={(missing) => {
+            modelMissing = missing;
+          }}
+        />
+        <h3 class="block-title" id="h-storage">
+          <LineIcon paths={LINE_ICONS.hardDrive} />{t('modelStorageHeading')}
+        </h3>
+        <div class="group padded" aria-labelledby="h-storage">
           <ModelFolderSettings />
           {#if showSlow}
             <p class="muted help">{t('slowDeviceHint')}</p>
@@ -772,11 +779,6 @@
             <div class="setting-text">
               <span class="setting-label">{t('privacyHeading')}</span>
               <span class="setting-desc">{t('privacyBody')}</span>
-              <details class="more-info">
-                <summary>{t('optionsMore')}</summary>
-                <p>{t('privacyBodyLocalServer')}</p>
-                <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
-              </details>
             </div>
             <a
               class="button secondary"
@@ -786,6 +788,11 @@
             >
               {t('privacyPolicyLink')}
             </a>
+            <details class="more-info read-more">
+              <summary>{t('optionsMore')}</summary>
+              <p>{t('privacyBodyLocalServer')}</p>
+              <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
+            </details>
           </div>
           <div class="setting">
             <div class="setting-text">
@@ -1056,6 +1063,12 @@
     gap: 2px;
   }
 
+  .section-head.with-action {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin-block: -6px;
+  }
+
   h2 {
     display: flex;
     align-items: center;
@@ -1226,7 +1239,11 @@
   }
 
   .more-info .links {
+    display: grid;
+    gap: var(--space-1);
     margin-top: var(--space-2);
+    padding-left: 18px;
+    list-style: disc;
   }
 
   .links {
