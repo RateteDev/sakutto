@@ -361,26 +361,18 @@
   });
 </script>
 
-{#snippet icon(paths: readonly string[])}
-  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-    {#each paths as d (d)}
-      <path {d} />
-    {/each}
-  </svg>
-{/snippet}
-
 <div class="page">
   <nav class="sidebar" aria-label={t('optionsNavLabel')}>
     <div class="brand">
       <img class="app-icon" src="/icon/48.png" alt="" width="28" height="28" />
-      <h1>{t('extensionShortName')}</h1>
+      <h1 class="icon-text">{t('extensionShortName')}</h1>
     </div>
     <ul>
       {#each SECTIONS as section (section.id)}
         <li>
           <a href="#{section.id}" aria-current={activeSection === section.id ? 'page' : undefined}>
-            {@render icon(section.icon)}
-            {t(section.label)}
+            <LineIcon paths={section.icon} size={18} />
+            <span class="icon-text">{t(section.label)}</span>
           </a>
         </li>
       {/each}
@@ -388,13 +380,12 @@
     <ul class="sidebar-extra">
       <li>
         <button type="button" onclick={openTyped}>
-          {@render icon(['M4 7V4h16v3', 'M9 20h6', 'M12 4v16'])}
-          <span class="grow">{t('optionsNavTyped')}</span>
-          {@render icon([
-            'M14 4h6v6',
-            'M20 4l-9 9',
-            'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
-          ])}
+          <LineIcon paths={['M4 7V4h16v3', 'M9 20h6', 'M12 4v16']} size={18} />
+          <span class="grow icon-text">{t('optionsNavTyped')}</span>
+          <LineIcon
+            paths={['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5']}
+            size={14}
+          />
         </button>
       </li>
     </ul>
@@ -406,9 +397,12 @@
   <main class="content">
     {#if modelMissing && settings?.engineSource !== 'local-server'}
       <div class="prompt" role="status">
-        {@render icon(['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5'])}
+        <LineIcon
+          paths={['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5']}
+          size={22}
+        />
         <div class="prompt-text">
-          <span class="prompt-title">{t('optionsModelMissing')}</span>
+          <span class="prompt-title icon-text">{t('optionsModelMissing')}</span>
         </div>
         {#if activeSection !== 's-model'}
           <a class="button" href="#s-model">{t('optionsOpenModels')}</a>
@@ -430,7 +424,7 @@
     <div class="pane" id="pane-s-translate" hidden={activeSection !== 's-translate'}>
       <section aria-labelledby="h-translate">
         <div class="section-head">
-          <h2 id="h-translate">{@render icon(ICONS.translate)}{t('optionsNavTranslate')}</h2>
+          <h2 id="h-translate"><LineIcon paths={ICONS.translate} size={18} /><span class="icon-text">{t('optionsNavTranslate')}</span></h2>
         </div>
         {#if settings}
           <TranslationSettings {settings} {uiLanguage} onChange={updateSettings} />
@@ -440,7 +434,7 @@
       </section>
       <section aria-labelledby="h-glossary">
         <div class="section-head">
-          <h2 id="h-glossary">{@render icon(ICONS.glossary)}{t('glossaryHeading')}</h2>
+          <h2 id="h-glossary"><LineIcon paths={ICONS.glossary} size={18} /><span class="icon-text">{t('glossaryHeading')}</span></h2>
         </div>
         <div class="group">
           <div class="setting">
@@ -467,7 +461,7 @@
     <div class="pane" id="pane-s-sites" hidden={activeSection !== 's-sites'}>
       <section aria-labelledby="h-sites">
         <div class="section-head">
-          <h2 id="h-sites">{@render icon(ICONS.sites)}{t('optionsNavSites')}</h2>
+          <h2 id="h-sites"><LineIcon paths={ICONS.sites} size={18} /><span class="icon-text">{t('optionsNavSites')}</span></h2>
         </div>
         <div class="group">
           <AllSitesSetting
@@ -586,7 +580,7 @@
     <div class="pane" id="pane-s-compose" hidden={activeSection !== 's-compose'}>
       <section aria-labelledby="h-compose">
         <div class="section-head with-action">
-          <h2 id="h-compose">{@render icon(ICONS.compose)}{t('optionsNavCompose')}</h2>
+          <h2 id="h-compose"><LineIcon paths={ICONS.compose} size={18} /><span class="icon-text">{t('optionsNavCompose')}</span></h2>
           <ComposeHowTo {uiLanguage} />
         </div>
         {#if settings}
@@ -598,7 +592,7 @@
     <div class="pane" id="pane-s-media" hidden={activeSection !== 's-media'}>
       <section aria-labelledby="h-mail">
         <div class="section-head">
-          <h2 id="h-mail">{@render icon(ICONS.mail)}{t('optionsNavMail')}</h2>
+          <h2 id="h-mail"><LineIcon paths={ICONS.mail} size={18} /><span class="icon-text">{t('optionsNavMail')}</span></h2>
         </div>
         {#if settings}
           <MailSettings
@@ -613,7 +607,7 @@
       </section>
       <section aria-labelledby="h-captions">
         <div class="section-head">
-          <h2 id="h-captions">{@render icon(ICONS.captions)}{t('optionsNavCaptions')}</h2>
+          <h2 id="h-captions"><LineIcon paths={ICONS.captions} size={18} /><span class="icon-text">{t('optionsNavCaptions')}</span></h2>
         </div>
         {#if settings}
           <CaptionSettings
@@ -630,7 +624,7 @@
     <div class="pane" id="pane-s-shortcuts" hidden={activeSection !== 's-shortcuts'}>
       <section aria-labelledby="h-shortcuts">
         <div class="section-head">
-          <h2 id="h-shortcuts">{@render icon(ICONS.shortcuts)}{t('shortcutHeading')}</h2>
+          <h2 id="h-shortcuts"><LineIcon paths={ICONS.shortcuts} size={18} /><span class="icon-text">{t('shortcutHeading')}</span></h2>
         </div>
         <div class="group shortcuts">
           <ShortcutSettings
@@ -646,7 +640,7 @@
     <div class="pane" id="pane-s-model" hidden={activeSection !== 's-model'}>
       <section aria-labelledby="h-model">
         <div class="section-head">
-          <h2 id="h-model">{@render icon(ICONS.model)}{t('modelHeading')}</h2>
+          <h2 id="h-model"><LineIcon paths={ICONS.model} size={18} /><span class="icon-text">{t('modelHeading')}</span></h2>
         </div>
         <ModelManager
           onMissingChange={(missing) => {
@@ -654,7 +648,7 @@
           }}
         />
         <h3 class="block-title" id="h-storage">
-          <LineIcon paths={LINE_ICONS.hardDrive} />{t('modelStorageHeading')}
+          <LineIcon paths={LINE_ICONS.hardDrive} /><span class="icon-text">{t('modelStorageHeading')}</span>
         </h3>
         <div class="group padded" aria-labelledby="h-storage">
           <ModelFolderSettings />
@@ -678,7 +672,7 @@
       </section>
       <section id="engine-settings" aria-labelledby="h-engine">
         <div class="section-head">
-          <h2 id="h-engine">{@render icon(ICONS.engine)}{t('engineHeading')}</h2>
+          <h2 id="h-engine"><LineIcon paths={ICONS.engine} size={18} /><span class="icon-text">{t('engineHeading')}</span></h2>
         </div>
         <div class="group padded">
           {#if settings}
@@ -719,7 +713,7 @@
             </LocalServerSettings>
           {/if}
           <details class="diag-fold more-info">
-            <summary>{t('diagHeading')}</summary>
+            <summary><span class="icon-text">{t('diagHeading')}</span></summary>
             {#if settings?.engineSource === 'local-server'}
               <dl class="diag">
                 <div>
@@ -772,7 +766,7 @@
     <div class="pane" id="pane-s-about" hidden={activeSection !== 's-about'}>
       <section aria-labelledby="h-about">
         <div class="section-head">
-          <h2 id="h-about">{@render icon(ICONS.about)}{t('optionsNavAbout')}</h2>
+          <h2 id="h-about"><LineIcon paths={ICONS.about} size={18} /><span class="icon-text">{t('optionsNavAbout')}</span></h2>
         </div>
         <div class="group about">
           <div class="setting">
@@ -789,7 +783,7 @@
               {t('privacyPolicyLink')}
             </a>
             <details class="more-info read-more">
-              <summary>{t('optionsMore')}</summary>
+              <summary><span class="icon-text">{t('optionsMore')}</span></summary>
               <p>{t('privacyBodyLocalServer')}</p>
               <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
             </details>
@@ -798,7 +792,7 @@
             <div class="setting-text">
               <span class="setting-label">{t('licensesHeading')}</span>
               <details class="more-info">
-                <summary>{t('onboardingCommercialHeading')}</summary>
+                <summary><span class="icon-text">{t('onboardingCommercialHeading')}</span></summary>
                 <div class="terms">
                   <div>
                     <h4>{t('onboardingPersonalHeading')}</h4>
@@ -821,7 +815,7 @@
                 </div>
               </details>
               <details class="more-info">
-                <summary>{t('onboardingOtherLicenses')}</summary>
+                <summary><span class="icon-text">{t('onboardingOtherLicenses')}</span></summary>
                 <ul class="links">
                   <li>
                     <a href={officialLinks.licenseJa} target="_blank" rel="noreferrer">
@@ -960,21 +954,8 @@
     font-weight: 600;
   }
 
-  .sidebar button .icon:last-child {
-    width: 14px;
-    height: 14px;
+  .sidebar button > :global(.line-icon:last-child) {
     color: var(--muted);
-  }
-
-  .icon {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   .grow {
@@ -1004,9 +985,7 @@
       0 1px 3px 1px rgb(15 23 32 / 0.06);
   }
 
-  .prompt > .icon {
-    width: 22px;
-    height: 22px;
+  .prompt > :global(.line-icon) {
     color: var(--accent);
   }
 
@@ -1078,7 +1057,7 @@
     line-height: 1.4;
   }
 
-  h2 .icon {
+  h2 > :global(.line-icon) {
     color: var(--muted);
   }
 

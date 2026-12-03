@@ -385,7 +385,7 @@
           <option value="folder">{t('modelStorageFolder')}</option>
         </select>
         <details class="more-info read-more">
-          <summary>{t('optionsMore')}</summary>
+          <summary><span class="icon-text">{t('optionsMore')}</span></summary>
           <p>{t('optionsFolderHint')}</p>
           <SharedFolderBenefits leadKey={benefits.leadKey} sizeLabel={benefits.sizeLabel} />
         </details>

@@ -1,12 +1,13 @@
 <script lang="ts">
   interface Props {
     paths: readonly string[];
+    size?: number;
   }
 
-  let { paths }: Props = $props();
+  let { paths, size = 16 }: Props = $props();
 </script>
 
-<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+<svg class="line-icon" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
   {#each paths as d (d)}
     <path {d} />
   {/each}
@@ -15,8 +16,6 @@
 <style>
   .line-icon {
     flex: none;
-    width: 16px;
-    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;

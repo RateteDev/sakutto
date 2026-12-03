@@ -15,6 +15,7 @@ export const LINE_ICONS = {
     'M6 16h.01',
     'M10 16h.01',
   ],
+  circlePlay: ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20', 'M10 8l6 4-6 4z'],
   circleCheck: ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20', 'm9 12 2 2 4-4'],
   circleMinus: ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20', 'M8 12h8'],
 } as const;

@@ -132,3 +132,7 @@ a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.icon-text {
+  text-box: trim-both cap alphabetic;
+}

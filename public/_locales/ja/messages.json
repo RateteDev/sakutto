@@ -24,7 +24,7 @@
     "message": "だ・である"
   },
   "displayLabel": {
-    "message": "表示"
+    "message": "原文の扱い"
   },
   "displayReplace": {
     "message": "置換表示"
@@ -131,7 +131,7 @@
     "message": "WebGPU の報告はまだありません。"
   },
   "paceLabel": {
-    "message": "先読み"
+    "message": "スクロール先の翻訳"
   },
   "paceFast": {
     "message": "広めに先読み"
@@ -882,7 +882,7 @@
     "message": "ホスト名を確認してください。"
   },
   "glossaryScopeLabel": {
-    "message": "適用範囲"
+    "message": "使うサイト"
   },
   "listSeparator": {
     "message": "、"

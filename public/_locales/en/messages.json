@@ -24,7 +24,7 @@
     "message": "Plain (だ・である)"
   },
   "displayLabel": {
-    "message": "Reading style"
+    "message": "Original text"
   },
   "displayReplace": {
     "message": "Replace original"
@@ -131,7 +131,7 @@
     "message": "No WebGPU report yet."
   },
   "paceLabel": {
-    "message": "Look-ahead"
+    "message": "Scroll-ahead translation"
   },
   "paceFast": {
     "message": "Look ahead further"

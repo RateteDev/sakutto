@@ -1,4 +1,6 @@
 <script lang="ts">
+  import LineIcon from './LineIcon.svelte';
+  import { LINE_ICONS } from './line-icons';
   import { onMount } from 'svelte';
   import { browser } from 'wxt/browser';
   import {
@@ -300,13 +302,11 @@
       document.removeEventListener('visibilitychange', onVisibility);
     };
   });
-  import LineIcon from './LineIcon.svelte';
-  import { LINE_ICONS } from './line-icons';
 </script>
 
 <section class="model-block" aria-labelledby="translation-models-heading">
 <h3 class="block-title" id="translation-models-heading">
-  <LineIcon paths={LINE_ICONS.translate} />{t('translationModelsHeading')}
+  <LineIcon paths={LINE_ICONS.translate} /><span class="icon-text">{t('translationModelsHeading')}</span>
 </h3>
 <div class="group">
 {#if fallback}
@@ -423,7 +423,7 @@
 
 <section class="model-block" aria-labelledby="ocr-models-heading">
   <h3 class="block-title" id="ocr-models-heading">
-    <LineIcon paths={LINE_ICONS.scanText} />{t('ocrModelsHeading')}
+    <LineIcon paths={LINE_ICONS.scanText} /><span class="icon-text">{t('ocrModelsHeading')}</span>
   </h3>
   <div class="group">
   {#if sharedFolderNeedsPermission(sharedFolder)}

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { t } from '@/shared/i18n';
+  import LineIcon from '@/ui/LineIcon.svelte';
+  import { LINE_ICONS } from '@/ui/line-icons';
 
   interface Props {
     uiLanguage: string;
@@ -14,11 +16,8 @@
 </script>
 
 <button class="how-to-open" type="button" onclick={() => howTo?.showModal()}>
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20" />
-    <path d="M10 8l6 4-6 4z" />
-  </svg>
-  {t('composeHowToWatch')}
+  <LineIcon paths={LINE_ICONS.circlePlay} />
+  <span class="icon-text">{t('composeHowToWatch')}</span>
 </button>
 
 <dialog
@@ -57,16 +56,6 @@
     background: var(--surface-muted);
   }
 
-  .how-to-open svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .how-to {
     width: min(680px, calc(100vw - 32px));
   }
@@ -77,5 +66,4 @@
     height: auto;
     border-radius: var(--radius-sm);
   }
-
 </style>
