@@ -155,18 +155,20 @@
       <span class="setting-label">{t('translationPopupSizeLabel')}</span>
     </div>
     <div class="popup-size-body">
-      <input
-        id="translation-popup-size-slider"
-        type="range"
-        min={TRANSLATION_POPUP_SIZE_MIN}
-        max={TRANSLATION_POPUP_SIZE_MAX}
-        step="1"
-        value={settings.translationPopupSize}
-        aria-label={t('translationPopupSizeLabel')}
-        data-sakutto="translation-popup-size-slider"
-        oninput={updateTranslationPopupSize}
-      />
-      <span class="popup-size-value" aria-hidden="true">{popupPreviewSize}%</span>
+      <div class="popup-size-control">
+        <input
+          id="translation-popup-size-slider"
+          type="range"
+          min={TRANSLATION_POPUP_SIZE_MIN}
+          max={TRANSLATION_POPUP_SIZE_MAX}
+          step="1"
+          value={settings.translationPopupSize}
+          aria-label={t('translationPopupSizeLabel')}
+          data-sakutto="translation-popup-size-slider"
+          oninput={updateTranslationPopupSize}
+        />
+        <span class="popup-size-value" aria-hidden="true">{popupPreviewSize}%</span>
+      </div>
       <div class="popup-preview" aria-hidden="true">
         <div class="popup-preview-card" style:font-size="{popupPreviewFontPx}px">
           <p class="popup-preview-kicker">{t('optionsPopupPreviewKicker')}</p>
@@ -210,9 +212,21 @@
 
   .popup-size-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-5);
+  }
+
+  .popup-size-control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .popup-size-control input[type='range'] {
+    flex: 1;
+    min-width: 0;
   }
 
   .popup-preview {
@@ -220,9 +234,7 @@
     justify-content: center;
     align-items: center;
     min-height: 96px;
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-muted);
+    padding: 4px;
   }
 
   .popup-preview-card {

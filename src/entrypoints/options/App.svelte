@@ -355,15 +355,13 @@
   </nav>
 
   <main class="content">
-    {#if modelMissing && settings?.engineSource !== 'local-server'}
+    {#if modelMissing && settings?.engineSource !== 'local-server' && activeSection !== 's-model'}
       <div class="prompt" role="status">
         <DownloadIcon size={22} />
         <div class="prompt-text">
           <span class="prompt-title icon-text">{t('optionsModelMissing')}</span>
         </div>
-        {#if activeSection !== 's-model'}
-          <a class="button" href="#s-model">{t('optionsOpenModels')}</a>
-        {/if}
+        <a class="button" href="#s-model">{t('optionsOpenModels')}</a>
       </div>
     {/if}
     {#if settingsError === 'save'}

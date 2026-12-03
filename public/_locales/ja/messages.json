@@ -1197,7 +1197,7 @@
     }
   },
   "composeIconSetting": {
-    "message": "入力欄で翻訳するボタンを表示する"
+    "message": "入力欄に翻訳ボタンを表示する"
   },
   "composeHowToWatch": {
     "message": "使い方を見る"
@@ -1227,7 +1227,7 @@
     "message": "キャンセル"
   },
   "composeTargetSetting": {
-    "message": "書いた文章の翻訳先"
+    "message": "入力欄の翻訳先"
   },
   "composeTargetAuto": {
     "message": "自動（$PAIR$）",
@@ -1509,7 +1509,7 @@
     "message": "段落の間に空行を入れる"
   },
   "plainTextLineBreaksWider": {
-    "message": "段落で改行して改行に印をつける"
+    "message": "段落で改行し、元の改行を残す"
   },
   "typedSourceBreakLegend": {
     "message": "↵ は文の途中の改行を、細い線は翻訳時にそのまま残す改行を示します。"
@@ -1649,7 +1649,7 @@
     "message": "削除"
   },
   "allSitesSetting": {
-    "message": "すべてのサイトで Sakutto を有効にする（オススメ）",
+    "message": "すべてのサイトで Sakutto を有効にする（推奨）",
     "description": "Options toggle that asks for optional http/https host access once."
   },
   "allSitesSettingHelp": {
