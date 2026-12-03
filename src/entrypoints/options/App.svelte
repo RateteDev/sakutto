@@ -784,9 +784,8 @@
             </a>
             <details class="more-info read-more">
               <summary>
-                <ChevronRightIcon class="more-info-chevron" size={14} strokeWidth={2.5} />
-                <span class="icon-text">{t('optionsMore')}</span>
                 <InfoIcon class="more-info-mark" size={14} />
+                <span class="icon-text">{t('optionsMore')}</span>
               </summary>
               <p>{t('privacyBodyLocalServer')}</p>
               <p>{tForBrowser('privacyDestinations', 'privacyDestinationsFirefox')}</p>
