@@ -645,11 +645,11 @@ describe('options toggle wiring', () => {
     // A checked control means the bundle is registered, not just that the prompt was
     // answered — the e2e spec reads it as the moment to assert the live registration.
     expect(body.indexOf('await syncAllSitesContentScripts();')).toBeLessThan(
-      body.indexOf('allSitesGranted = true;'),
+      body.indexOf('allSitesAccess.granted = true;'),
     );
     const revoke = body.indexOf('await revokeAllSitesAccess()');
     expect(body.indexOf('await syncAllSitesContentScripts();', revoke)).toBeLessThan(
-      body.indexOf('allSitesGranted = false;', revoke),
+      body.indexOf('allSitesAccess.granted = false;', revoke),
     );
   });
 });

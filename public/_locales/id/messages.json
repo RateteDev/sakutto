@@ -24,7 +24,7 @@
     "message": "Biasa (だ・である)"
   },
   "displayLabel": {
-    "message": "Gaya baca"
+    "message": "Teks asli"
   },
   "displayReplace": {
     "message": "Ganti asli"
@@ -131,7 +131,7 @@
     "message": "Belum ada laporan WebGPU."
   },
   "paceLabel": {
-    "message": "Terjemahan di muka"
+    "message": "Terjemahan sebelum digulir"
   },
   "paceFast": {
     "message": "Lihat lebih jauh ke depan"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "Model"
+  },
+  "translationModelsHeading": {
+    "message": "Terjemahan"
+  },
+  "modelStorageHeading": {
+    "message": "Penyimpanan"
   },
   "modelStandard": {
     "message": "Standar (0,8B)"
@@ -1183,10 +1189,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "Tampilkan tombol あA"
+    "message": "Tampilkan tombol terjemah di kotak teks"
+  },
+  "composeHowToWatch": {
+    "message": "Lihat cara kerjanya"
+  },
+  "composeIconDialogTitle": {
+    "message": "Aktifkan di semua situs"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "Jika aktif"
+  },
+  "composeIconDialogOnItems": {
+    "message": "Tombol terjemah muncul begitu Anda memilih kotak teks\nTombol terjemah pilihan muncul begitu Anda memilih teks\nMenambahkan situs ke terjemahan otomatis tidak perlu izin per situs"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "Jika tetap nonaktif"
+  },
+  "composeIconDialogOffItems": {
+    "message": "Di setiap halaman yang dibuka, Anda perlu memulainya dengan pintasan atau menu klik kanan"
+  },
+  "composeIconDialogNote": {
+    "message": "Browser Anda akan meminta akses ke semua situs."
+  },
+  "composeIconDialogEnable": {
+    "message": "Aktifkan"
+  },
+  "composeIconDialogCancel": {
+    "message": "Batal"
   },
   "composeTargetSetting": {
-    "message": "Bahasa tujuan"
+    "message": "Terjemahkan tulisan Anda ke"
   },
   "composeTargetAuto": {
     "message": "Otomatis ($PAIR$)",
@@ -1643,7 +1676,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "OCR di perangkat",
+    "message": "Pengenalan teks (OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1766,7 +1799,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "Detail"
+    "message": "Pelajari lebih lanjut"
   },
   "optionsNavLabel": {
     "message": "Daftar isi"
@@ -1778,7 +1811,7 @@
     "message": "Situs"
   },
   "optionsNavCompose": {
-    "message": "Kotak pesan"
+    "message": "Terjemahan kotak teks"
   },
   "optionsNavMail": {
     "message": "Email"

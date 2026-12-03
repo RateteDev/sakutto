@@ -24,7 +24,7 @@
     "message": "평서체 (だ・である)"
   },
   "displayLabel": {
-    "message": "읽기 스타일"
+    "message": "원문 처리"
   },
   "displayReplace": {
     "message": "원본 대체"
@@ -131,7 +131,7 @@
     "message": "WebGPU 보고서가 아직 없습니다."
   },
   "paceLabel": {
-    "message": "미리 살펴보기"
+    "message": "스크롤 앞쪽 번역"
   },
   "paceFast": {
     "message": "더 앞을 보세요"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "모델"
+  },
+  "translationModelsHeading": {
+    "message": "번역"
+  },
+  "modelStorageHeading": {
+    "message": "저장"
   },
   "modelStandard": {
     "message": "표준 (0.8B)"
@@ -1183,10 +1189,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "あA 버튼 표시"
+    "message": "입력란에 번역 버튼 표시"
+  },
+  "composeHowToWatch": {
+    "message": "사용법 보기"
+  },
+  "composeIconDialogTitle": {
+    "message": "모든 사이트에서 사용"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "켜면"
+  },
+  "composeIconDialogOnItems": {
+    "message": "입력란을 선택하기만 하면 번역 버튼이 나타납니다\n글자를 선택하기만 하면 선택 번역 버튼이 나타납니다\n사이트를 자동 번역에 추가할 때 사이트별 권한이 필요 없습니다"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "끈 상태로 두면"
+  },
+  "composeIconDialogOffItems": {
+    "message": "페이지를 열 때마다 단축키나 오른쪽 클릭 메뉴로 불러와야 합니다"
+  },
+  "composeIconDialogNote": {
+    "message": "브라우저가 모든 사이트에 대한 접근 권한을 요청합니다."
+  },
+  "composeIconDialogEnable": {
+    "message": "사용"
+  },
+  "composeIconDialogCancel": {
+    "message": "취소"
   },
   "composeTargetSetting": {
-    "message": "대상 언어"
+    "message": "작성한 글의 번역 언어"
   },
   "composeTargetAuto": {
     "message": "자동 ($PAIR$)",
@@ -1643,7 +1676,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "기기 내 OCR",
+    "message": "문자 인식(OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1766,7 +1799,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "자세히"
+    "message": "자세히 알아보기"
   },
   "optionsNavLabel": {
     "message": "목차"
@@ -1778,7 +1811,7 @@
     "message": "사이트"
   },
   "optionsNavCompose": {
-    "message": "입력란"
+    "message": "입력란 번역"
   },
   "optionsNavMail": {
     "message": "메일"

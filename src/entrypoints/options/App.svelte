@@ -383,7 +383,11 @@
           <LineIcon paths={['M4 7V4h16v3', 'M9 20h6', 'M12 4v16']} size={18} />
           <span class="grow icon-text">{t('optionsNavTyped')}</span>
           <LineIcon
-            paths={['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5']}
+            paths={[
+              'M14 4h6v6',
+              'M20 4l-9 9',
+              'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+            ]}
             size={14}
           />
         </button>
@@ -424,7 +428,11 @@
     <div class="pane" id="pane-s-translate" hidden={activeSection !== 's-translate'}>
       <section aria-labelledby="h-translate">
         <div class="section-head">
-          <h2 id="h-translate"><LineIcon paths={ICONS.translate} size={18} /><span class="icon-text">{t('optionsNavTranslate')}</span></h2>
+          <h2 id="h-translate">
+            <LineIcon paths={ICONS.translate} size={18} /><span class="icon-text">
+              {t('optionsNavTranslate')}
+            </span>
+          </h2>
         </div>
         {#if settings}
           <TranslationSettings {settings} {uiLanguage} onChange={updateSettings} />
@@ -434,7 +442,11 @@
       </section>
       <section aria-labelledby="h-glossary">
         <div class="section-head">
-          <h2 id="h-glossary"><LineIcon paths={ICONS.glossary} size={18} /><span class="icon-text">{t('glossaryHeading')}</span></h2>
+          <h2 id="h-glossary">
+            <LineIcon paths={ICONS.glossary} size={18} /><span class="icon-text">
+              {t('glossaryHeading')}
+            </span>
+          </h2>
         </div>
         <div class="group">
           <div class="setting">
@@ -461,7 +473,11 @@
     <div class="pane" id="pane-s-sites" hidden={activeSection !== 's-sites'}>
       <section aria-labelledby="h-sites">
         <div class="section-head">
-          <h2 id="h-sites"><LineIcon paths={ICONS.sites} size={18} /><span class="icon-text">{t('optionsNavSites')}</span></h2>
+          <h2 id="h-sites">
+            <LineIcon paths={ICONS.sites} size={18} /><span class="icon-text">
+              {t('optionsNavSites')}
+            </span>
+          </h2>
         </div>
         <div class="group">
           <AllSitesSetting
@@ -580,7 +596,11 @@
     <div class="pane" id="pane-s-compose" hidden={activeSection !== 's-compose'}>
       <section aria-labelledby="h-compose">
         <div class="section-head with-action">
-          <h2 id="h-compose"><LineIcon paths={ICONS.compose} size={18} /><span class="icon-text">{t('optionsNavCompose')}</span></h2>
+          <h2 id="h-compose">
+            <LineIcon paths={ICONS.compose} size={18} /><span class="icon-text">
+              {t('optionsNavCompose')}
+            </span>
+          </h2>
           <ComposeHowTo {uiLanguage} />
         </div>
         {#if settings}
@@ -592,7 +612,11 @@
     <div class="pane" id="pane-s-media" hidden={activeSection !== 's-media'}>
       <section aria-labelledby="h-mail">
         <div class="section-head">
-          <h2 id="h-mail"><LineIcon paths={ICONS.mail} size={18} /><span class="icon-text">{t('optionsNavMail')}</span></h2>
+          <h2 id="h-mail">
+            <LineIcon paths={ICONS.mail} size={18} /><span class="icon-text">
+              {t('optionsNavMail')}
+            </span>
+          </h2>
         </div>
         {#if settings}
           <MailSettings
@@ -607,7 +631,11 @@
       </section>
       <section aria-labelledby="h-captions">
         <div class="section-head">
-          <h2 id="h-captions"><LineIcon paths={ICONS.captions} size={18} /><span class="icon-text">{t('optionsNavCaptions')}</span></h2>
+          <h2 id="h-captions">
+            <LineIcon paths={ICONS.captions} size={18} /><span class="icon-text">
+              {t('optionsNavCaptions')}
+            </span>
+          </h2>
         </div>
         {#if settings}
           <CaptionSettings
@@ -624,7 +652,11 @@
     <div class="pane" id="pane-s-shortcuts" hidden={activeSection !== 's-shortcuts'}>
       <section aria-labelledby="h-shortcuts">
         <div class="section-head">
-          <h2 id="h-shortcuts"><LineIcon paths={ICONS.shortcuts} size={18} /><span class="icon-text">{t('shortcutHeading')}</span></h2>
+          <h2 id="h-shortcuts">
+            <LineIcon paths={ICONS.shortcuts} size={18} /><span class="icon-text">
+              {t('shortcutHeading')}
+            </span>
+          </h2>
         </div>
         <div class="group shortcuts">
           <ShortcutSettings
@@ -640,7 +672,11 @@
     <div class="pane" id="pane-s-model" hidden={activeSection !== 's-model'}>
       <section aria-labelledby="h-model">
         <div class="section-head">
-          <h2 id="h-model"><LineIcon paths={ICONS.model} size={18} /><span class="icon-text">{t('modelHeading')}</span></h2>
+          <h2 id="h-model">
+            <LineIcon paths={ICONS.model} size={18} /><span class="icon-text">
+              {t('modelHeading')}
+            </span>
+          </h2>
         </div>
         <ModelManager
           onMissingChange={(missing) => {
@@ -648,7 +684,9 @@
           }}
         />
         <h3 class="block-title" id="h-storage">
-          <LineIcon paths={LINE_ICONS.hardDrive} /><span class="icon-text">{t('modelStorageHeading')}</span>
+          <LineIcon paths={LINE_ICONS.hardDrive} /><span class="icon-text">
+            {t('modelStorageHeading')}
+          </span>
         </h3>
         <div class="group padded" aria-labelledby="h-storage">
           <ModelFolderSettings />
@@ -672,7 +710,11 @@
       </section>
       <section id="engine-settings" aria-labelledby="h-engine">
         <div class="section-head">
-          <h2 id="h-engine"><LineIcon paths={ICONS.engine} size={18} /><span class="icon-text">{t('engineHeading')}</span></h2>
+          <h2 id="h-engine">
+            <LineIcon paths={ICONS.engine} size={18} /><span class="icon-text">
+              {t('engineHeading')}
+            </span>
+          </h2>
         </div>
         <div class="group padded">
           {#if settings}
@@ -766,7 +808,11 @@
     <div class="pane" id="pane-s-about" hidden={activeSection !== 's-about'}>
       <section aria-labelledby="h-about">
         <div class="section-head">
-          <h2 id="h-about"><LineIcon paths={ICONS.about} size={18} /><span class="icon-text">{t('optionsNavAbout')}</span></h2>
+          <h2 id="h-about">
+            <LineIcon paths={ICONS.about} size={18} /><span class="icon-text">
+              {t('optionsNavAbout')}
+            </span>
+          </h2>
         </div>
         <div class="group about">
           <div class="setting">

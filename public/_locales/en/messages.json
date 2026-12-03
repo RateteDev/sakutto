@@ -1218,7 +1218,7 @@
     "message": "On every page you open, you need to start it with the shortcut or the right-click menu"
   },
   "composeIconDialogNote": {
-    "message": "Chrome will ask for access to all sites."
+    "message": "Your browser will ask for access to all sites."
   },
   "composeIconDialogEnable": {
     "message": "Turn on"

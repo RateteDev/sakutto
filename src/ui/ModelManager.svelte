@@ -305,120 +305,121 @@
 </script>
 
 <section class="model-block" aria-labelledby="translation-models-heading">
-<h3 class="block-title" id="translation-models-heading">
-  <LineIcon paths={LINE_ICONS.translate} /><span class="icon-text">{t('translationModelsHeading')}</span>
-</h3>
-<div class="group">
-{#if fallback}
-  <p class="muted" role="status">{t('modelSelectionFallback')}</p>
-{:else if missing && !onMissingChange}
-  <p class="error" role="alert">{t('modelSelectionMissing')}</p>
-{/if}
-{#if sharedFolderDelete}
-  <p class="muted delete-note">{t('modelDeleteSharedFolderHint')}</p>
-{/if}
+  <h3 class="block-title" id="translation-models-heading">
+    <LineIcon paths={LINE_ICONS.translate} /><span class="icon-text">
+      {t('translationModelsHeading')}
+    </span>
+  </h3>
+  <div class="group">
+    {#if fallback}
+      <p class="muted" role="status">{t('modelSelectionFallback')}</p>
+    {:else if missing && !onMissingChange}
+      <p class="error" role="alert">{t('modelSelectionMissing')}</p>
+    {/if}
+    {#if sharedFolderDelete}
+      <p class="muted delete-note">{t('modelDeleteSharedFolderHint')}</p>
+    {/if}
 
-<ul class="models">
-  {#each models as id (id)}
-    {@const status = statuses[id]}
-    {@const state = status?.state ?? 'absent'}
-    {@const downloading = state === 'downloading'}
-    {@const verifying = state === 'verifying'}
-    {@const offerRecorded =
-      shouldOfferRecordedFolderModel(sharedFolder, id, state) && activeId !== id}
-    {@const deleteLabel = sharedFolderDelete ? t('modelDeleteSharedFolder') : t('modelDelete')}
-    {@const hasBrowserCopy =
-      state !== 'absent' || (sharedFolder?.opfsCopies?.includes(id) ?? false)}
-    {@const showDelete =
-      hasBrowserCopy && (!sharedFolderDelete || canDeleteBrowserCopy(sharedFolder, id))}
-    <li>
-      <div class="summary">
-        <strong>{label(id)}</strong>
-        <span class="muted">{formatByteSize(getModel(id).size)}</span>
-        {#if activeId === id && (state === 'ready' || state === 'loaded')}
-          <span class="badge">{t('modelInUse')}</span>
-        {/if}
-      </div>
-      {#if status && (downloading || verifying || state === 'partial' || state === 'loading')}
-        <p class="muted">
-          {formatByteSize(status.received)} / {formatByteSize(status.total)}
-        </p>
-      {/if}
-      {#if status?.error}
-        {@const message = errorText(id, status.error)}
-        {#if message}
-          <p class="error" role="alert">{message}</p>
-        {/if}
-      {/if}
-      <div class="actions">
-        {#if downloading || verifying}
-          {#if verifying}
-            <p class="muted" role="status">{t('modelVerifying')}</p>
+    <ul class="models">
+      {#each models as id (id)}
+        {@const status = statuses[id]}
+        {@const state = status?.state ?? 'absent'}
+        {@const downloading = state === 'downloading'}
+        {@const verifying = state === 'verifying'}
+        {@const offerRecorded =
+          shouldOfferRecordedFolderModel(sharedFolder, id, state) && activeId !== id}
+        {@const deleteLabel = sharedFolderDelete ? t('modelDeleteSharedFolder') : t('modelDelete')}
+        {@const hasBrowserCopy =
+          state !== 'absent' || (sharedFolder?.opfsCopies?.includes(id) ?? false)}
+        {@const showDelete =
+          hasBrowserCopy && (!sharedFolderDelete || canDeleteBrowserCopy(sharedFolder, id))}
+        <li>
+          <div class="summary">
+            <strong>{label(id)}</strong>
+            <span class="muted">{formatByteSize(getModel(id).size)}</span>
+            {#if activeId === id && (state === 'ready' || state === 'loaded')}
+              <span class="badge">{t('modelInUse')}</span>
+            {/if}
+          </div>
+          {#if status && (downloading || verifying || state === 'partial' || state === 'loading')}
+            <p class="muted">
+              {formatByteSize(status.received)} / {formatByteSize(status.total)}
+            </p>
           {/if}
-          <!-- Verification still reads local bytes and can be cancelled. Keep the same control
+          {#if status?.error}
+            {@const message = errorText(id, status.error)}
+            {#if message}
+              <p class="error" role="alert">{message}</p>
+            {/if}
+          {/if}
+          <div class="actions">
+            {#if downloading || verifying}
+              {#if verifying}
+                <p class="muted" role="status">{t('modelVerifying')}</p>
+              {/if}
+              <!-- Verification still reads local bytes and can be cancelled. Keep the same control
                visible instead of replacing it with a status label. -->
-          <button
-            class="button secondary"
-            type="button"
-            aria-label={`${label(id)} ${t('downloadCancel')}`}
-            onclick={() => requestModelCancel(id)}
-          >
-            {t('downloadCancel')}
-          </button>
-        {:else if state === 'ready' || state === 'loaded'}
-          {#if activeId !== id}
-            <button
-              class="button"
-              type="button"
-              aria-label={`${label(id)} ${t('modelUse')}`}
-              disabled={busy === id}
-              onclick={() => use(id)}
-            >
-              {t('modelUse')}
-            </button>
-          {/if}
-        {:else if offerRecorded}
-          <button
-            class="button"
-            type="button"
-            aria-label={`${label(id)} ${t('modelUse')}`}
-            disabled={busy === id}
-            onclick={() => use(id)}
-          >
-            {t('modelUse')}
-          </button>
-        {:else if state === 'loading'}
-          <!-- The file is here and the runtime is reading it. A Download button in this
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${label(id)} ${t('downloadCancel')}`}
+                onclick={() => requestModelCancel(id)}
+              >
+                {t('downloadCancel')}
+              </button>
+            {:else if state === 'ready' || state === 'loaded'}
+              {#if activeId !== id}
+                <button
+                  class="button"
+                  type="button"
+                  aria-label={`${label(id)} ${t('modelUse')}`}
+                  disabled={busy === id}
+                  onclick={() => use(id)}
+                >
+                  {t('modelUse')}
+                </button>
+              {/if}
+            {:else if offerRecorded}
+              <button
+                class="button"
+                type="button"
+                aria-label={`${label(id)} ${t('modelUse')}`}
+                disabled={busy === id}
+                onclick={() => use(id)}
+              >
+                {t('modelUse')}
+              </button>
+            {:else if state === 'loading'}
+              <!-- The file is here and the runtime is reading it. A Download button in this
                state is a start control for something that is already under way. -->
-          <p class="muted">{t('runtimeLoading')}</p>
-        {:else if !folderBlocked}
-          <button
-            class="button secondary"
-            type="button"
-            aria-label={`${label(id)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
-            disabled={busy === id}
-            onclick={() => download({ kind: 'plamo', id })}
-          >
-            {state === 'partial' ? t('downloadResume') : t('modelDownload')}
-          </button>
-        {/if}
-        {#if showDelete}
-          <button
-            class="button secondary"
-            type="button"
-            aria-label={`${label(id)} ${deleteLabel}`}
-            disabled={busy === id}
-            onclick={() => remove({ kind: 'plamo', id })}
-          >
-            {deleteLabel}
-          </button>
-        {/if}
-      </div>
-    </li>
-  {/each}
-</ul>
-
-</div>
+              <p class="muted">{t('runtimeLoading')}</p>
+            {:else if !folderBlocked}
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${label(id)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
+                disabled={busy === id}
+                onclick={() => download({ kind: 'plamo', id })}
+              >
+                {state === 'partial' ? t('downloadResume') : t('modelDownload')}
+              </button>
+            {/if}
+            {#if showDelete}
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${label(id)} ${deleteLabel}`}
+                disabled={busy === id}
+                onclick={() => remove({ kind: 'plamo', id })}
+              >
+                {deleteLabel}
+              </button>
+            {/if}
+          </div>
+        </li>
+      {/each}
+    </ul>
+  </div>
 </section>
 
 <section class="model-block" aria-labelledby="ocr-models-heading">
@@ -426,74 +427,74 @@
     <LineIcon paths={LINE_ICONS.scanText} /><span class="icon-text">{t('ocrModelsHeading')}</span>
   </h3>
   <div class="group">
-  {#if sharedFolderNeedsPermission(sharedFolder)}
-    <p class="error" role="alert">{t('modelFolderPermissionNeeded')}</p>
-  {/if}
-  <ul class="models">
-    {#each ocrTiers as tier (tier)}
-      {@const status = ocrStatuses[tier]}
-      {@const state = status?.state ?? 'absent'}
-      {@const downloading = state === 'downloading' || state === 'verifying'}
-      <li>
-        <div class="summary">
-          <strong>{ocrLabel(tier)}</strong>
-          <span class="muted">{formatByteSize(OCR_TIER_CATALOG[tier].size)}</span>
-          {#if selectedOcrTier === tier && (state === 'ready' || state === 'loaded')}
-            <span class="badge">{t('modelInUse')}</span>
+    {#if sharedFolderNeedsPermission(sharedFolder)}
+      <p class="error" role="alert">{t('modelFolderPermissionNeeded')}</p>
+    {/if}
+    <ul class="models">
+      {#each ocrTiers as tier (tier)}
+        {@const status = ocrStatuses[tier]}
+        {@const state = status?.state ?? 'absent'}
+        {@const downloading = state === 'downloading' || state === 'verifying'}
+        <li>
+          <div class="summary">
+            <strong>{ocrLabel(tier)}</strong>
+            <span class="muted">{formatByteSize(OCR_TIER_CATALOG[tier].size)}</span>
+            {#if selectedOcrTier === tier && (state === 'ready' || state === 'loaded')}
+              <span class="badge">{t('modelInUse')}</span>
+            {/if}
+          </div>
+          {#if status && (downloading || state === 'partial' || state === 'loading')}
+            <p class="muted">{formatByteSize(status.received)} / {formatByteSize(status.total)}</p>
           {/if}
-        </div>
-        {#if status && (downloading || state === 'partial' || state === 'loading')}
-          <p class="muted">{formatByteSize(status.received)} / {formatByteSize(status.total)}</p>
-        {/if}
-        {#if status?.error}
-          {@const message = ocrErrorText(status.error)}
-          {#if message}
-            <p class="error" role="alert">{message}</p>
+          {#if status?.error}
+            {@const message = ocrErrorText(status.error)}
+            {#if message}
+              <p class="error" role="alert">{message}</p>
+            {/if}
           {/if}
-        {/if}
-        <div class="actions">
-          {#if downloading}
-            <button class="button secondary" type="button" onclick={() => requestOcrCancel(tier)}>
-              {t('downloadCancel')}
-            </button>
-          {:else if state !== 'ready' && state !== 'loaded' && state !== 'loading'}
-            <button
-              class="button secondary"
-              type="button"
-              aria-label={`${ocrLabel(tier)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
-              disabled={busy !== null}
-              onclick={() => selectOcr(tier)}
-            >
-              {state === 'partial' ? t('downloadResume') : t('modelDownload')}
-            </button>
-          {:else if state === 'loading'}
-            <p class="muted">{t('runtimeLoading')}</p>
-          {:else if selectedOcrTier !== tier}
-            <button
-              class="button secondary"
-              type="button"
-              aria-label={`${ocrLabel(tier)} ${t('modelUse')}`}
-              disabled={busy !== null}
-              onclick={() => useOcr(tier)}
-            >
-              {t('modelUse')}
-            </button>
-          {/if}
-          {#if state !== 'absent'}
-            <button
-              class="button secondary"
-              type="button"
-              aria-label={`${ocrLabel(tier)} ${t('modelDelete')}`}
-              disabled={busy !== null}
-              onclick={() => remove({ kind: 'ocr', id: tier })}
-            >
-              {t('modelDelete')}
-            </button>
-          {/if}
-        </div>
-      </li>
-    {/each}
-  </ul>
+          <div class="actions">
+            {#if downloading}
+              <button class="button secondary" type="button" onclick={() => requestOcrCancel(tier)}>
+                {t('downloadCancel')}
+              </button>
+            {:else if state !== 'ready' && state !== 'loaded' && state !== 'loading'}
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${ocrLabel(tier)} ${state === 'partial' ? t('downloadResume') : t('modelDownload')}`}
+                disabled={busy !== null}
+                onclick={() => selectOcr(tier)}
+              >
+                {state === 'partial' ? t('downloadResume') : t('modelDownload')}
+              </button>
+            {:else if state === 'loading'}
+              <p class="muted">{t('runtimeLoading')}</p>
+            {:else if selectedOcrTier !== tier}
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${ocrLabel(tier)} ${t('modelUse')}`}
+                disabled={busy !== null}
+                onclick={() => useOcr(tier)}
+              >
+                {t('modelUse')}
+              </button>
+            {/if}
+            {#if state !== 'absent'}
+              <button
+                class="button secondary"
+                type="button"
+                aria-label={`${ocrLabel(tier)} ${t('modelDelete')}`}
+                disabled={busy !== null}
+                onclick={() => remove({ kind: 'ocr', id: tier })}
+              >
+                {t('modelDelete')}
+              </button>
+            {/if}
+          </div>
+        </li>
+      {/each}
+    </ul>
   </div>
 </section>
 
@@ -502,7 +503,6 @@
     display: grid;
     gap: var(--space-3);
   }
-
 
   .models {
     display: grid;

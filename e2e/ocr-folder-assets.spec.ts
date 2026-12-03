@@ -132,7 +132,7 @@ test('a missing folder grant blocks OCR downloads instead of falling back to OPF
       await page.getByRole('button', { name: 'Standard OCR Download' }).click();
       await expect(
         page
-          .locator('.ocr-models')
+          .getByRole('region', { name: 'Text recognition (OCR)' })
           .getByText('Sakutto needs permission to read the shared model folder.'),
       ).toBeVisible();
       await expect.poll(async () => listOcrFiles(page, 'browser'), { timeout: 15_000 }).toEqual([]);

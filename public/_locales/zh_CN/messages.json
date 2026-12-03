@@ -24,7 +24,7 @@
     "message": "常体 (だ・である)"
   },
   "displayLabel": {
-    "message": "阅读风格"
+    "message": "原文的处理"
   },
   "displayReplace": {
     "message": "替换原件"
@@ -131,7 +131,7 @@
     "message": "尚无 WebGPU 报告。"
   },
   "paceLabel": {
-    "message": "预判"
+    "message": "滚动前预先翻译"
   },
   "paceFast": {
     "message": "展望更远的未来"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "模型"
+  },
+  "translationModelsHeading": {
+    "message": "翻译"
+  },
+  "modelStorageHeading": {
+    "message": "存储"
   },
   "modelStandard": {
     "message": "标准 (0.8B)"
@@ -1183,10 +1189,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "显示 あA 按钮"
+    "message": "在输入框中显示翻译按钮"
+  },
+  "composeHowToWatch": {
+    "message": "观看使用方法"
+  },
+  "composeIconDialogTitle": {
+    "message": "在所有网站上启用"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "开启后"
+  },
+  "composeIconDialogOnItems": {
+    "message": "选中输入框即可出现翻译按钮\n选中文字即可出现划词翻译按钮\n将网站加入自动翻译时无需逐个网站授权"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "保持关闭时"
+  },
+  "composeIconDialogOffItems": {
+    "message": "每次打开页面都需要用快捷键或右键菜单调用"
+  },
+  "composeIconDialogNote": {
+    "message": "浏览器会请求访问所有网站的权限。"
+  },
+  "composeIconDialogEnable": {
+    "message": "启用"
+  },
+  "composeIconDialogCancel": {
+    "message": "取消"
   },
   "composeTargetSetting": {
-    "message": "目标语言"
+    "message": "所写内容的翻译语言"
   },
   "composeTargetAuto": {
     "message": "自动（$PAIR$）",
@@ -1643,7 +1676,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "设备端 OCR",
+    "message": "文字识别（OCR）",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1766,7 +1799,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "详细信息"
+    "message": "了解详情"
   },
   "optionsNavLabel": {
     "message": "目录"
@@ -1778,7 +1811,7 @@
     "message": "网站"
   },
   "optionsNavCompose": {
-    "message": "输入框"
+    "message": "输入框翻译"
   },
   "optionsNavMail": {
     "message": "邮件"

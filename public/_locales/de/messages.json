@@ -24,7 +24,7 @@
     "message": "Schlicht (だ・である)"
   },
   "displayLabel": {
-    "message": "Lesestil"
+    "message": "Originaltext"
   },
   "displayReplace": {
     "message": "Ersetzen"
@@ -131,7 +131,7 @@
     "message": "Noch kein WebGPU-Bericht."
   },
   "paceLabel": {
-    "message": "Vorausladen"
+    "message": "Vorausübersetzung beim Scrollen"
   },
   "paceFast": {
     "message": "Blicke weiter voraus"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "Modell"
+  },
+  "translationModelsHeading": {
+    "message": "Übersetzung"
+  },
+  "modelStorageHeading": {
+    "message": "Speicher"
   },
   "modelStandard": {
     "message": "Standard (0,8B)"
@@ -1187,10 +1193,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "あA-Schaltfläche anzeigen"
+    "message": "Übersetzungsschaltfläche in Textfeldern anzeigen"
+  },
+  "composeHowToWatch": {
+    "message": "So funktioniert es"
+  },
+  "composeIconDialogTitle": {
+    "message": "Für alle Websites aktivieren"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "Wenn aktiviert"
+  },
+  "composeIconDialogOnItems": {
+    "message": "Die Übersetzungsschaltfläche erscheint, sobald du ein Textfeld auswählst\nDie Schaltfläche für die Auswahlübersetzung erscheint, sobald du Text markierst\nFür die automatische Übersetzung einer Website ist keine Berechtigung pro Website nötig"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "Wenn deaktiviert"
+  },
+  "composeIconDialogOffItems": {
+    "message": "Auf jeder geöffneten Seite musst du es per Tastenkürzel oder Kontextmenü starten"
+  },
+  "composeIconDialogNote": {
+    "message": "Dein Browser fragt nach dem Zugriff auf alle Websites."
+  },
+  "composeIconDialogEnable": {
+    "message": "Aktivieren"
+  },
+  "composeIconDialogCancel": {
+    "message": "Abbrechen"
   },
   "composeTargetSetting": {
-    "message": "Zielsprache"
+    "message": "Eigene Texte übersetzen in"
   },
   "composeTargetAuto": {
     "message": "Automatisch ($PAIR$)",
@@ -1647,7 +1680,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "OCR auf dem Gerät",
+    "message": "Texterkennung (OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1766,7 +1799,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "Details"
+    "message": "Mehr erfahren"
   },
   "optionsNavLabel": {
     "message": "Inhalt"
@@ -1778,7 +1811,7 @@
     "message": "Websites"
   },
   "optionsNavCompose": {
-    "message": "Nachrichtenfelder"
+    "message": "Übersetzung in Textfeldern"
   },
   "optionsNavMail": {
     "message": "E-Mail"

@@ -86,13 +86,7 @@
     <span class="setting-text">
       <span class="setting-label">{t('composeIconSetting')}</span>
     </span>
-    <input
-      class="switch"
-      type="checkbox"
-      role="switch"
-      checked={iconShown}
-      onchange={toggleIcon}
-    />
+    <input class="switch" type="checkbox" role="switch" checked={iconShown} onchange={toggleIcon} />
   </label>
 
   <div class="setting">
@@ -149,7 +143,11 @@
   <h3 id="needs-all-sites-title">{t('composeIconDialogTitle')}</h3>
   <div class="compare">
     <section class="on">
-      <h4><LineIcon paths={LINE_ICONS.circleCheck} /><span class="icon-text">{t('composeIconDialogOnHeading')}</span></h4>
+      <h4>
+        <LineIcon paths={LINE_ICONS.circleCheck} /><span class="icon-text">
+          {t('composeIconDialogOnHeading')}
+        </span>
+      </h4>
       <ul>
         {#each t('composeIconDialogOnItems').split('\n') as item (item)}
           <li>{item}</li>
@@ -157,7 +155,11 @@
       </ul>
     </section>
     <section class="off">
-      <h4><LineIcon paths={LINE_ICONS.circleMinus} /><span class="icon-text">{t('composeIconDialogOffHeading')}</span></h4>
+      <h4>
+        <LineIcon paths={LINE_ICONS.circleMinus} /><span class="icon-text">
+          {t('composeIconDialogOffHeading')}
+        </span>
+      </h4>
       <ul>
         {#each t('composeIconDialogOffItems').split('\n') as item (item)}
           <li>{item}</li>

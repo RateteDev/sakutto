@@ -24,7 +24,7 @@
     "message": "Простой (だ・である)"
   },
   "displayLabel": {
-    "message": "Стиль чтения"
+    "message": "Исходный текст"
   },
   "displayReplace": {
     "message": "Заменить оригинал"
@@ -131,7 +131,7 @@
     "message": "Отчёта WebGPU пока нет."
   },
   "paceLabel": {
-    "message": "Предвидение"
+    "message": "Перевод при прокрутке заранее"
   },
   "paceFast": {
     "message": "Смотри дальше"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "Модель"
+  },
+  "translationModelsHeading": {
+    "message": "Перевод"
+  },
+  "modelStorageHeading": {
+    "message": "Хранение"
   },
   "modelStandard": {
     "message": "Стандартный (0,8 млрд)"
@@ -1183,10 +1189,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "Показывать кнопку あA"
+    "message": "Показывать кнопку перевода в текстовых полях"
+  },
+  "composeHowToWatch": {
+    "message": "Посмотреть, как это работает"
+  },
+  "composeIconDialogTitle": {
+    "message": "Включить на всех сайтах"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "Если включено"
+  },
+  "composeIconDialogOnItems": {
+    "message": "Кнопка перевода появляется, как только вы выбираете текстовое поле\nКнопка перевода выделенного появляется, как только вы выделяете текст\nДля автоматического перевода сайта не нужно отдельное разрешение"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "Если выключено"
+  },
+  "composeIconDialogOffItems": {
+    "message": "На каждой открытой странице нужно вызывать его сочетанием клавиш или через контекстное меню"
+  },
+  "composeIconDialogNote": {
+    "message": "Браузер запросит доступ ко всем сайтам."
+  },
+  "composeIconDialogEnable": {
+    "message": "Включить"
+  },
+  "composeIconDialogCancel": {
+    "message": "Отмена"
   },
   "composeTargetSetting": {
-    "message": "Язык перевода"
+    "message": "Переводить ваш текст на"
   },
   "composeTargetAuto": {
     "message": "Автоматически ($PAIR$)",
@@ -1643,7 +1676,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "OCR на устройстве",
+    "message": "Распознавание текста (OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1778,7 +1811,7 @@
     "message": "Сайты"
   },
   "optionsNavCompose": {
-    "message": "Поля сообщений"
+    "message": "Перевод в текстовых полях"
   },
   "optionsNavMail": {
     "message": "Почта"

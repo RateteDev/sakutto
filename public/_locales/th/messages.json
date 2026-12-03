@@ -24,7 +24,7 @@
     "message": "เรียบ (だ・である)"
   },
   "displayLabel": {
-    "message": "รูปแบบการอ่าน"
+    "message": "ข้อความต้นฉบับ"
   },
   "displayReplace": {
     "message": "แทนที่ต้นฉบับ"
@@ -131,7 +131,7 @@
     "message": "ยังไม่มีรายงาน WebGPU"
   },
   "paceLabel": {
-    "message": "มองล่วงหน้า"
+    "message": "แปลล่วงหน้าขณะเลื่อน"
   },
   "paceFast": {
     "message": "มองไปข้างหน้าให้ไกลขึ้น"
@@ -601,6 +601,12 @@
   },
   "modelHeading": {
     "message": "โมเดล"
+  },
+  "translationModelsHeading": {
+    "message": "การแปล"
+  },
+  "modelStorageHeading": {
+    "message": "การจัดเก็บ"
   },
   "modelStandard": {
     "message": "มาตรฐาน (0.8B)"
@@ -1183,10 +1189,37 @@
     }
   },
   "composeIconSetting": {
-    "message": "แสดงปุ่ม あA"
+    "message": "แสดงปุ่มแปลในช่องข้อความ"
+  },
+  "composeHowToWatch": {
+    "message": "ดูวิธีใช้"
+  },
+  "composeIconDialogTitle": {
+    "message": "เปิดใช้ในทุกเว็บไซต์"
+  },
+  "composeIconDialogOnHeading": {
+    "message": "เมื่อเปิด"
+  },
+  "composeIconDialogOnItems": {
+    "message": "ปุ่มแปลจะปรากฏทันทีที่เลือกช่องข้อความ\nปุ่มแปลข้อความที่เลือกจะปรากฏทันทีที่เลือกข้อความ\nการเพิ่มเว็บไซต์ในการแปลอัตโนมัติไม่ต้องขอสิทธิ์ทีละเว็บไซต์"
+  },
+  "composeIconDialogOffHeading": {
+    "message": "เมื่อปิดไว้"
+  },
+  "composeIconDialogOffItems": {
+    "message": "ทุกครั้งที่เปิดหน้า ต้องเรียกใช้ด้วยปุ่มลัดหรือเมนูคลิกขวา"
+  },
+  "composeIconDialogNote": {
+    "message": "เบราว์เซอร์จะขอสิทธิ์เข้าถึงทุกเว็บไซต์"
+  },
+  "composeIconDialogEnable": {
+    "message": "เปิดใช้"
+  },
+  "composeIconDialogCancel": {
+    "message": "ยกเลิก"
   },
   "composeTargetSetting": {
-    "message": "ภาษาปลายทาง"
+    "message": "แปลข้อความที่คุณเขียนเป็น"
   },
   "composeTargetAuto": {
     "message": "อัตโนมัติ ($PAIR$)",
@@ -1643,7 +1676,7 @@
     "description": "Label for the high-accuracy PP-OCR tier."
   },
   "ocrModelsHeading": {
-    "message": "OCR บนอุปกรณ์",
+    "message": "การรู้จำข้อความ (OCR)",
     "description": "Heading for PP-OCR model management."
   },
   "onboardingOcrNote": {
@@ -1766,7 +1799,7 @@
     "description": "OCR line of the onboarding download status, shown when the OCR model is already stored."
   },
   "optionsMore": {
-    "message": "รายละเอียด"
+    "message": "อ่านเพิ่มเติม"
   },
   "optionsNavLabel": {
     "message": "สารบัญ"
@@ -1778,7 +1811,7 @@
     "message": "ไซต์"
   },
   "optionsNavCompose": {
-    "message": "ช่องข้อความ"
+    "message": "การแปลในช่องข้อความ"
   },
   "optionsNavMail": {
     "message": "อีเมล"

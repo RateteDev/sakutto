@@ -1218,7 +1218,7 @@
     "message": "ページを開くたびにショートカットか右クリックのメニューで呼び出す必要があります"
   },
   "composeIconDialogNote": {
-    "message": "Chrome からすべてのサイトへのアクセスの許可を求められます。"
+    "message": "ブラウザからすべてのサイトへのアクセスの許可を求められます。"
   },
   "composeIconDialogEnable": {
     "message": "有効にする"
